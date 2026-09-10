@@ -1,6 +1,16 @@
-<title>Vileda TikTok 2026</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&display=swap');
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vileda TikTok 2026 — Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+
 
 :root {
   --red: #ea0029;
@@ -749,7 +759,256 @@ svg .hit-area:hover ~ circle { r: 5; }
   .nav-tab { padding: 8px 12px; font-size: 12px; }
   .filter-pill { padding: 4px 10px; font-size: 11px; }
 }
-</style>
+
+
+/* ── AUTH SCREEN ── */
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  transition: opacity 0.4s, visibility 0.4s;
+}
+.auth-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-elevated);
+  padding: 40px 32px;
+  text-align: center;
+}
+.auth-logo {
+  width: 56px;
+  height: 56px;
+  background: var(--red);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 20px;
+  margin: 0 auto 20px;
+}
+.auth-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.auth-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+.auth-form { display: flex; flex-direction: column; gap: 14px; }
+.auth-input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-family: var(--font-body);
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s;
+  box-sizing: border-box;
+}
+.auth-input:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(234,0,41,0.1);
+}
+.auth-input::placeholder { color: var(--text-muted); }
+.auth-btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  background: var(--red);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  margin-top: 4px;
+}
+.auth-btn:hover { background: #cc0024; }
+.auth-btn:active { transform: scale(0.98); }
+.auth-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+.auth-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 18px;
+  font-size: 13px;
+}
+.auth-link {
+  color: var(--navy);
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: 500;
+}
+.auth-link:hover { text-decoration: underline; }
+.auth-error {
+  background: rgba(234,0,41,0.08);
+  color: var(--red-soft);
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  display: none;
+}
+.auth-error.visible { display: block; }
+.auth-success {
+  background: rgba(122,181,46,0.1);
+  color: var(--green);
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  display: none;
+}
+.auth-success.visible { display: block; }
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: 12px;
+  margin: 4px 0;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.auth-footer-text {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 24px;
+  font-family: var(--font-mono);
+}
+/* Logout button in header */
+.logout-btn {
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: var(--font-body);
+  color: var(--text-muted);
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.logout-btn:hover {
+  color: var(--red);
+  border-color: var(--red-soft);
+  background: rgba(234,0,41,0.06);
+}
+.user-greeting {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+/* Loading spinner */
+.auth-spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+  </style>
+</head>
+<body>
+
+
+<!-- ════════ AUTH SCREEN ════════ -->
+<div class="auth-overlay" id="auth-overlay">
+  <div class="auth-card">
+    <div class="auth-logo">V</div>
+
+    <!-- LOGIN FORM -->
+    <div id="form-login">
+      <div class="auth-title">Vileda Dashboard</div>
+      <div class="auth-subtitle">Inicia sesión para ver el reporte</div>
+      <div class="auth-error" id="login-error"></div>
+      <form class="auth-form" id="login-form" onsubmit="return false">
+        <input class="auth-input" type="email" id="login-email" placeholder="Correo electrónico" required autocomplete="email">
+        <input class="auth-input" type="password" id="login-password" placeholder="Contraseña" required autocomplete="current-password">
+        <button class="auth-btn" type="submit" id="login-btn">Iniciar sesión</button>
+      </form>
+      <div class="auth-links">
+        <a class="auth-link" onclick="showForm('signup')">Crear cuenta</a>
+        <a class="auth-link" onclick="showForm('reset')">Olvidé mi contraseña</a>
+      </div>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div id="form-signup" style="display:none">
+      <div class="auth-title">Crear cuenta</div>
+      <div class="auth-subtitle">Regístrate para acceder al dashboard</div>
+      <div class="auth-error" id="signup-error"></div>
+      <form class="auth-form" id="signup-form" onsubmit="return false">
+        <input class="auth-input" type="text" id="signup-name" placeholder="Nombre completo" required autocomplete="name">
+        <input class="auth-input" type="email" id="signup-email" placeholder="Correo electrónico" required autocomplete="email">
+        <input class="auth-input" type="password" id="signup-password" placeholder="Contraseña (mín. 6 caracteres)" required minlength="6" autocomplete="new-password">
+        <button class="auth-btn" type="submit" id="signup-btn">Crear cuenta</button>
+      </form>
+      <div class="auth-links">
+        <a class="auth-link" onclick="showForm('login')">Ya tengo cuenta</a>
+      </div>
+    </div>
+
+    <!-- RESET PASSWORD FORM -->
+    <div id="form-reset" style="display:none">
+      <div class="auth-title">Restablecer contraseña</div>
+      <div class="auth-subtitle">Te enviaremos un enlace a tu correo</div>
+      <div class="auth-error" id="reset-error"></div>
+      <div class="auth-success" id="reset-success"></div>
+      <form class="auth-form" id="reset-form" onsubmit="return false">
+        <input class="auth-input" type="email" id="reset-email" placeholder="Correo electrónico" required autocomplete="email">
+        <button class="auth-btn" type="submit" id="reset-btn">Enviar enlace</button>
+      </form>
+      <div class="auth-links">
+        <a class="auth-link" onclick="showForm('login')">Volver al login</a>
+      </div>
+    </div>
+
+    <div class="auth-footer-text">Powered by IMA · Imagine Marketing Agency</div>
+  </div>
+</div>
+
+
+<!-- ════════ DASHBOARD (hidden until auth) ════════ -->
+<div id="dashboard-wrap" style="display:none">
+
 
 <!-- TOOLTIP -->
 <div class="chart-tooltip" id="tooltip"></div>
@@ -766,6 +1025,9 @@ svg .hit-area:hover ~ circle { r: 5; }
   <div class="header-meta">
     <span><span class="dot"></span> Datos actualizados a Agosto 2026</span>
     <span class="powered-by">by IMA</span>
+  
+    <span class="user-greeting" id="user-greeting"></span>
+    <button class="logout-btn" onclick="doLogout()">Cerrar sesión</button>
   </div>
 </header>
 
@@ -890,9 +1152,7 @@ svg .hit-area:hover ~ circle { r: 5; }
       </div>
     </div>
     <div class="score-month-grid" id="score-month-grid"></div>
-    <div class="insight-box" style="margin-top:16px" id="score-insight">
-      <strong>Lectura IMA:</strong> El Content Score de 72 refleja una cuenta en buena salud. El alcance orgánico se mantiene fuerte gracias al pico de Julio (5.5M views). La caída en clics de ads es <strong>intencional</strong> — la estrategia migró hacia campañas de conversión (Ventas) en lugar de Reconocimiento, priorizando compra sobre alcance. Recomendamos aumentar contenido orgánico tipo "edutainment" para equilibrar el ratio orgánico/paid.
-    </div>
+    <div class="insight-box" style="margin-top:16px" id="score-insight"></div>
   </div>
 </section>
 
@@ -998,9 +1258,7 @@ svg .hit-area:hover ~ circle { r: 5; }
     </table>
   </div>
 
-  <div class="insight-box">
-    <strong>Nota estratégica:</strong> La reducción de clics a partir de Marzo refleja el giro estratégico hacia campañas de <strong>Ventas</strong> (conversión directa) sobre Reconocimiento (awareness). El CPM sube en Ventas pero el valor por clic es mayor al estar orientado a compra final. Julio tuvo el mayor spike de inversión ($29K) alineado con el pico de views orgánicas.
-  </div>
+  <div class="insight-box" id="ads-insight"></div>
 
   <!-- Video Retention Funnel -->
   <div class="chart-card full" style="margin-top:16px">
@@ -1051,9 +1309,7 @@ svg .hit-area:hover ~ circle { r: 5; }
     </div>
   </div>
 
-  <div class="insight-box">
-    <strong>Alerta producto:</strong> Los comentarios sobre <strong>Defectos del producto</strong> subieron significativamente en Feb (13), Mar (11) y May (15). Este es un dato valioso para compartir con el equipo de producto de Vileda — los usuarios reportan fallas consistentes que impactan la percepción de marca. Recomendamos crear un protocolo de respuesta rápida y derivar estos insights al área de calidad.
-  </div>
+  <div class="insight-box" id="sl-insight"></div>
 </section>
 
 <!-- ════════ AUDIENCE ════════ -->
@@ -1082,9 +1338,7 @@ svg .hit-area:hover ~ circle { r: 5; }
     <div class="demo-bars" id="city-bars"></div>
   </div>
 
-  <div class="insight-box">
-    <strong>Perfil clave:</strong> La audiencia de Vileda es <strong>79.3% mujeres</strong>, predominantemente 25–34 años (35.1%) y 45–54 (20.1%). CDMX lidera pero su share bajó significativamente — la audiencia se diversifica hacia ciudades como Playa del Carmen, Dolores Hidalgo y Guadalajara. Esto sugiere penetración orgánica fuera de la capital, alineado con la estrategia de TikTok Shop.
-  </div>
+  <div class="insight-box" id="audience-insight"></div>
 </section>
 
 <!-- ════════ BENCHMARK ════════ -->
@@ -1100,9 +1354,7 @@ svg .hit-area:hover ~ circle { r: 5; }
     <svg id="chart-benchmark" viewBox="0 0 720 240" width="100%" preserveAspectRatio="xMidYMid meet"></svg>
   </div>
 
-  <div class="insight-box">
-    <strong>Competencia:</strong> Vileda mantiene la frecuencia de posting más alta después de Scotch-Brite, pero <strong>Scrub Daddy</strong> lidera en engagement y views gracias a su estrategia de contenido viral. Reynera ha bajado su actividad. El módulo de benchmark está preparado para recibir datos actualizados — cuando tu equipo los tenga, solo hay que alimentar la hoja de Google Sheets.
-  </div>
+  <div class="insight-box" id="bench-insight"></div>
 </section>
 
 <footer class="footer">
@@ -1110,6 +1362,159 @@ svg .hit-area:hover ~ circle { r: 5; }
   <span>Fuente: TikTok Ads API + Metricool</span>
 </footer>
 
+
+</div>
+
+<!-- Firebase Auth SDK -->
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+// ══════════════════════════════════════════
+// ⚙️  FIREBASE CONFIG — REPLACE WITH YOUR VALUES
+// ══════════════════════════════════════════
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.firebasestorage.app",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+// ⚙️  GOOGLE APPS SCRIPT WEB APP URL — REPLACE AFTER DEPLOYING
+const USERS_WEBHOOK_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL";
+// ══════════════════════════════════════════
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+// ── AUTH UI LOGIC ──
+function showForm(name) {
+  ['login','signup','reset'].forEach(f => {
+    document.getElementById('form-' + f).style.display = f === name ? 'block' : 'none';
+  });
+  // Clear errors
+  document.querySelectorAll('.auth-error, .auth-success').forEach(el => el.classList.remove('visible'));
+}
+
+function showError(formName, msg) {
+  const el = document.getElementById(formName + '-error');
+  el.textContent = msg;
+  el.classList.add('visible');
+}
+
+function setLoading(btn, loading) {
+  if (loading) {
+    btn.disabled = true;
+    btn.dataset.origText = btn.textContent;
+    btn.innerHTML = '<span class="auth-spinner"></span>Cargando...';
+  } else {
+    btn.disabled = false;
+    btn.textContent = btn.dataset.origText || btn.textContent;
+  }
+}
+
+// Log user to Google Sheets via Apps Script webhook
+function logUserToSheet(email, name, action) {
+  if (!USERS_WEBHOOK_URL || USERS_WEBHOOK_URL.startsWith('YOUR_')) return;
+  try {
+    fetch(USERS_WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ email, name, action, timestamp: new Date().toISOString() })
+    }).catch(() => {}); // Fire and forget
+  } catch(e) {}
+}
+
+// LOGIN
+document.getElementById('login-form').addEventListener('submit', async () => {
+  const btn = document.getElementById('login-btn');
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  document.querySelectorAll('.auth-error').forEach(el => el.classList.remove('visible'));
+  setLoading(btn, true);
+  try {
+    await auth.signInWithEmailAndPassword(email, password);
+    logUserToSheet(email, '', 'login');
+  } catch (err) {
+    const msgs = {
+      'auth/user-not-found': 'No existe una cuenta con este correo',
+      'auth/wrong-password': 'Contraseña incorrecta',
+      'auth/invalid-email': 'Correo no válido',
+      'auth/too-many-requests': 'Demasiados intentos. Espera un momento',
+      'auth/invalid-credential': 'Credenciales incorrectas'
+    };
+    showError('login', msgs[err.code] || 'Error: ' + err.message);
+    setLoading(btn, false);
+  }
+});
+
+// SIGNUP
+document.getElementById('signup-form').addEventListener('submit', async () => {
+  const btn = document.getElementById('signup-btn');
+  const name = document.getElementById('signup-name').value.trim();
+  const email = document.getElementById('signup-email').value.trim();
+  const password = document.getElementById('signup-password').value;
+  document.querySelectorAll('.auth-error').forEach(el => el.classList.remove('visible'));
+  setLoading(btn, true);
+  try {
+    const cred = await auth.createUserWithEmailAndPassword(email, password);
+    await cred.user.updateProfile({ displayName: name });
+    logUserToSheet(email, name, 'signup');
+  } catch (err) {
+    const msgs = {
+      'auth/email-already-in-use': 'Ya existe una cuenta con este correo',
+      'auth/weak-password': 'La contraseña debe tener al menos 6 caracteres',
+      'auth/invalid-email': 'Correo no válido'
+    };
+    showError('signup', msgs[err.code] || 'Error: ' + err.message);
+    setLoading(btn, false);
+  }
+});
+
+// RESET PASSWORD
+document.getElementById('reset-form').addEventListener('submit', async () => {
+  const btn = document.getElementById('reset-btn');
+  const email = document.getElementById('reset-email').value.trim();
+  document.querySelectorAll('.auth-error, .auth-success').forEach(el => el.classList.remove('visible'));
+  setLoading(btn, true);
+  try {
+    await auth.sendPasswordResetEmail(email);
+    const el = document.getElementById('reset-success');
+    el.textContent = 'Se envió el enlace a ' + email;
+    el.classList.add('visible');
+    setLoading(btn, false);
+  } catch (err) {
+    showError('reset', 'No se pudo enviar el enlace. Verifica el correo.');
+    setLoading(btn, false);
+  }
+});
+
+// AUTH STATE — gate the dashboard
+auth.onAuthStateChanged(user => {
+  const overlay = document.getElementById('auth-overlay');
+  const dashboard = document.getElementById('dashboard-wrap');
+  const greeting = document.getElementById('user-greeting');
+  if (user) {
+    overlay.classList.add('hidden');
+    dashboard.style.display = 'block';
+    if (greeting) greeting.textContent = user.displayName || user.email;
+  } else {
+    overlay.classList.remove('hidden');
+    dashboard.style.display = 'none';
+    showForm('login');
+  }
+});
+
+// LOGOUT
+function doLogout() {
+  auth.signOut();
+}
+</script>
+
+
+<!-- Dashboard Logic -->
 <script>
 // ── DATA_START ──
 const MONTHS = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago'];
@@ -1611,12 +2016,25 @@ function renderAll() {
     });
   }
 
-  // Update insight text
+  // Update insight text — dynamic per month selection
   const insightEl = document.getElementById('score-insight');
-  if (insightEl) {
+  if (insightEl && n > 0) {
     const bestIdx = fi.reduce((best, i) => monthlyScores[i].score > monthlyScores[best].score ? i : best, fi[0]);
     const worstIdx = fi.reduce((worst, i) => monthlyScores[i].score < monthlyScores[worst].score ? i : worst, fi[0]);
-    insightEl.innerHTML = `<strong>Lectura IMA:</strong> El Content Score promedio de <strong>${avgScore}</strong> (${scoreLabel(avgScore)}) refleja ${avgScore >= 55 ? 'una cuenta en buena salud' : 'áreas de mejora'}. ${n > 1 ? `Mejor mes: <strong>${MONTHS[bestIdx]}</strong> (${monthlyScores[bestIdx].score}), menor: <strong>${MONTHS[worstIdx]}</strong> (${monthlyScores[worstIdx].score}).` : ''} La caída en clics de ads es <strong>intencional</strong> — la estrategia migró hacia campañas de conversión (Ventas) priorizando compra sobre alcance.`;
+    const viewsGrowth = n >= 2 ? ((monthlyData.views[fi[n-1]] - monthlyData.views[fi[0]]) / monthlyData.views[fi[0]] * 100).toFixed(0) : 0;
+    const reachGrowth = n >= 2 ? ((monthlyData.reach[fi[n-1]] - monthlyData.reach[fi[0]]) / monthlyData.reach[fi[0]] * 100).toFixed(0) : 0;
+    let narrative = `<strong>Lectura IMA:</strong> Content Score promedio de <strong>${avgScore}</strong> (${scoreLabel(avgScore)}) — ${avgScore >= 55 ? 'la cuenta se mantiene saludable' : 'hay oportunidades de mejora'}.`;
+    if (n > 1) {
+      narrative += ` Mejor rendimiento en <strong>${MONTHS[bestIdx]}</strong> (${monthlyScores[bestIdx].score}).`;
+      if (parseInt(viewsGrowth) > 0) narrative += ` Las views crecieron <strong>${viewsGrowth}%</strong> de ${MONTHS[fi[0]]} a ${MONTHS[fi[n-1]]}.`;
+      else if (parseInt(viewsGrowth) < -10) narrative += ` Las views bajaron ${Math.abs(viewsGrowth)}% en el periodo, compensado con mayor calidad de interacción.`;
+    }
+    if (n === 1) {
+      const i = fi[0];
+      const views = monthlyData.views[i];
+      narrative += ` En <strong>${MONTHS[i]}</strong> se alcanzaron <strong>${fmt(views)}</strong> views ${views > 3000000 ? '— un mes destacado en volumen.' : 'con enfoque en eficiencia.'}`;
+    }
+    insightEl.innerHTML = narrative;
   }
 
   // ── Overview chart ──
@@ -1959,7 +2377,114 @@ function renderAll() {
     const avgCPC = cpcData.reduce((a,b)=>a+b,0) / cpcData.length;
     const lastCPM = cpmData[cpmData.length-1];
     const lastCPC = cpcData[cpcData.length-1];
-    cpcInsight.innerHTML = `<strong>Eficiencia:</strong> CPM promedio <strong>$${avgCPM.toFixed(2)} MXN</strong>, CPC promedio <strong>$${avgCPC.toFixed(2)} MXN</strong>. ${lastCPM < avgCPM ? 'El CPM del último mes está por debajo del promedio — buena eficiencia de alcance.' : 'El CPM del último mes está por encima del promedio — monitorear la segmentación.'} El CPC bajo refleja la estrategia de conversión donde cada clic tiene mayor intención de compra.`;
+    cpcInsight.innerHTML = `<strong>Eficiencia:</strong> CPM promedio <strong>$${avgCPM.toFixed(2)} MXN</strong>, CPC promedio <strong>$${avgCPC.toFixed(2)} MXN</strong>. ${lastCPM < avgCPM ? 'El CPM del último mes está por debajo del promedio — buena eficiencia de alcance.' : 'El CPM del último mes está por encima del promedio — monitorear la segmentación.'}`;
+  }
+
+  // ── Dynamic Ads Insight ──
+  const adsInsight = document.getElementById('ads-insight');
+  if (adsInsight && filteredAds.length > 0) {
+    const recCost = filteredAds.filter(d=>d.type==='Reconocimiento').reduce((s,d)=>s+d.cost,0);
+    const visCost = filteredAds.filter(d=>d.type==='Visualizaciones').reduce((s,d)=>s+d.cost,0);
+    const venCost = filteredAds.filter(d=>d.type==='Ventas').reduce((s,d)=>s+d.cost,0);
+    const recPct = tAdsCost > 0 ? (recCost/tAdsCost*100).toFixed(0) : 0;
+    const venPct = tAdsCost > 0 ? (venCost/tAdsCost*100).toFixed(0) : 0;
+    const avgCPMads = tAdsImp > 0 ? (tAdsCost/tAdsImp*1000).toFixed(2) : 0;
+    const recImp = filteredAds.filter(d=>d.type==='Reconocimiento').reduce((s,d)=>s+d.imp,0);
+    const recCPM = recImp > 0 ? (recCost/recImp*1000).toFixed(2) : 0;
+
+    // Detect trend: compare first half vs second half of selected months
+    let trendText = '';
+    if (n >= 4) {
+      const half = Math.floor(n/2);
+      const firstHalfVen = fi.slice(0,half).reduce((s,i) => s + (adsData.find(d=>d.mi===i&&d.type==='Ventas')||{cost:0}).cost, 0);
+      const secondHalfVen = fi.slice(half).reduce((s,i) => s + (adsData.find(d=>d.mi===i&&d.type==='Ventas')||{cost:0}).cost, 0);
+      const firstHalfRec = fi.slice(0,half).reduce((s,i) => s + (adsData.find(d=>d.mi===i&&d.type==='Reconocimiento')||{cost:0}).cost, 0);
+      const secondHalfRec = fi.slice(half).reduce((s,i) => s + (adsData.find(d=>d.mi===i&&d.type==='Reconocimiento')||{cost:0}).cost, 0);
+      if (secondHalfVen > firstHalfVen * 1.15) trendText = ' La inversión en Ventas <strong>creció</strong> en la segunda mitad del periodo — la estrategia avanza hacia conversión.';
+      else if (secondHalfRec > firstHalfRec * 1.3) trendText = ' Reconocimiento recibió mayor inversión reciente — se está <strong>construyendo audiencia</strong> para futuras conversiones.';
+    }
+
+    // Single month context
+    if (n === 1) {
+      const mi = fi[0];
+      const mAds = adsData.filter(d=>d.mi===mi);
+      const mRec = mAds.find(d=>d.type==='Reconocimiento');
+      const mVen = mAds.find(d=>d.type==='Ventas');
+      if (mi === 6) trendText = ' Julio concentró inversión en <strong>Reconocimiento</strong> (vacaciones de verano) — estrategia intencional para construir audiencia.';
+      else if (mVen && mVen.clicks > 3000) trendText = ` Buen volumen de clics en Ventas (<strong>${mVen.clicks.toLocaleString()}</strong>) — el tráfico a conversión está activo.`;
+      else if (mRec && mRec.imp > 2000000) trendText = ` Reconocimiento generó <strong>${fmt(mRec.imp)}</strong> impresiones — alcance masivo eficiente.`;
+    }
+
+    adsInsight.innerHTML = `<strong>Inversión publicitaria:</strong> <strong>${recPct}%</strong> en Reconocimiento, <strong>${venPct}%</strong> en Ventas. CPM general de <strong>$${avgCPMads} MXN</strong>${parseFloat(recCPM) < 6 ? `, con Reconocimiento a <strong>$${recCPM}</strong> (eficiente para TikTok MX)` : ''}.${trendText}`;
+  }
+
+  // ── Dynamic Social Listening Insight ──
+  const slInsight = document.getElementById('sl-insight');
+  if (slInsight) {
+    const posTotal = fi.reduce((s,i) => s + slData.categories['Comentarios positivos'][i], 0);
+    const defTotal = fi.reduce((s,i) => s + slData.categories['Defectos del producto'][i], 0);
+    const allComments = Object.values(slData.categories).reduce((s, arr) => s + fi.reduce((ss,i) => ss + arr[i], 0), 0);
+    const posPct = allComments > 0 ? (posTotal/allComments*100).toFixed(0) : 0;
+    const defPct = allComments > 0 ? (defTotal/allComments*100).toFixed(0) : 0;
+
+    let defTrend = '';
+    if (n >= 3) {
+      const defVals = fi.map(i => slData.categories['Defectos del producto'][i]);
+      const defAvg = defVals.reduce((a,b)=>a+b,0)/defVals.length;
+      const lastDef = defVals[defVals.length-1];
+      if (lastDef < defAvg) defTrend = ' Los reportes de defectos <strong>bajaron</strong> en el último mes del periodo — tendencia positiva.';
+      else if (lastDef > defAvg * 1.3) defTrend = ' Los reportes de defectos subieron recientemente — dato valioso para compartir con el equipo de producto de Vileda.';
+    }
+
+    slInsight.innerHTML = `<strong>Sentimiento:</strong> <strong>${posPct}%</strong> de los comentarios son positivos (${posTotal} de ${allComments}). Defectos del producto representan el <strong>${defPct}%</strong> (${defTotal} menciones).${defTrend} La comunidad está activa y genera retroalimentación directa — un activo valioso para la marca.`;
+  }
+
+  // ── Dynamic Audience Insight ──
+  const audInsight = document.getElementById('audience-insight');
+  if (audInsight) {
+    const genderData = avgDemo(demographics.gender, demoMonths);
+    const ageData = avgDemo(demographics.age, demoMonths);
+    const cityData = avgDemo(demographics.cities, demoMonths);
+    const topGender = genderData.length > 0 ? genderData.reduce((a,b) => a.pct > b.pct ? a : b) : null;
+    const topAge = ageData.length > 0 ? ageData.reduce((a,b) => a.pct > b.pct ? a : b) : null;
+    const topCity = cityData.length > 0 ? cityData[0] : null;
+
+    let audText = '<strong>Perfil de audiencia:</strong>';
+    if (topGender) audText += ` <strong>${topGender.pct.toFixed(1)}% ${topGender.name.toLowerCase()}es</strong>`;
+    if (topAge) audText += `, grupo dominante <strong>${topAge.name}</strong> (${topAge.pct.toFixed(1)}%)`;
+    if (topCity) audText += `. ${topCity.name} lidera con ${topCity.pct.toFixed(1)}%`;
+
+    // Geographic diversity insight
+    if (cityData.length >= 3) {
+      const top3Share = cityData.slice(0,3).reduce((s,c) => s + c.pct, 0);
+      if (top3Share < 35) audText += ' — la audiencia está <strong>bien diversificada</strong> geográficamente, lo cual indica penetración orgánica más allá de las ciudades principales.';
+      else audText += '.';
+    }
+    audInsight.innerHTML = audText;
+  }
+
+  // ── Dynamic Benchmark Insight ──
+  const benchInsight = document.getElementById('bench-insight');
+  if (benchInsight) {
+    // Find latest month with benchmark data in selected range
+    let latestBench = null, latestBenchMonth = '';
+    for (let j = fi.length - 1; j >= 0; j--) {
+      if (benchmarkMonthly[fi[j]]) { latestBench = benchmarkMonthly[fi[j]]; latestBenchMonth = MONTHS[fi[j]]; break; }
+    }
+    if (latestBench) {
+      const vileda = latestBench.find(b => b.brand === 'Vileda');
+      const scrub = latestBench.find(b => b.brand === 'Scrub Daddy');
+      const scotch = latestBench.find(b => b.brand === 'Scotch-Brite');
+      let benchText = `<strong>Competencia (${latestBenchMonth}):</strong>`;
+      if (vileda) benchText += ` Vileda tiene score <strong>${vileda.score}</strong>`;
+      if (scrub) benchText += `, vs Scrub Daddy con <strong>${scrub.score}</strong>`;
+      if (vileda && vileda.posting >= 60) benchText += '. La frecuencia de posting de Vileda se mantiene fuerte';
+      if (scrub && scrub.engagement > (vileda ? vileda.engagement : 0)) benchText += ' — Scrub Daddy lidera en engagement gracias a contenido viral, pero Vileda tiene mayor consistencia en publicaciones.';
+      else benchText += '.';
+      benchInsight.innerHTML = benchText;
+    } else {
+      benchInsight.innerHTML = '<strong>Benchmark:</strong> No hay datos competitivos disponibles para los meses seleccionados. Selecciona Ene, Feb, Mar o Ago para ver la comparativa.';
+    }
   }
 }
 
@@ -2019,3 +2544,7 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ren
 </script>
 
 
+
+
+</body>
+</html>
