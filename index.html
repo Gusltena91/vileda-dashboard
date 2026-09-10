@@ -1,16 +1,6 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vileda TikTok 2026 — Dashboard</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <style>
-
-
+<title>Vileda TikTok 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&display=swap');
 
 :root {
   --red: #ea0029;
@@ -439,35 +429,35 @@ svg .hit-area:hover ~ circle { r: 5; }
   letter-spacing: 0.6px;
   font-family: var(--font-mono);
 }
-.demo-bars { display: flex; flex-direction: column; gap: 8px; }
+.demo-bars { display: flex; flex-direction: column; gap: 12px; justify-content: center; min-height: 160px; }
 .demo-bar-row {
   display: grid;
-  grid-template-columns: 100px 1fr 50px;
+  grid-template-columns: 60px 1fr 48px;
   align-items: center;
   gap: 10px;
-  font-size: 12px;
+  font-size: 13px;
 }
 .demo-bar-name { color: var(--text-secondary); font-weight: 500; }
 .demo-bar-track {
-  height: 20px;
+  height: 28px;
   background: var(--bg-card-alt);
-  border-radius: 4px;
+  border-radius: 6px;
   overflow: hidden;
 }
 .demo-bar-fill {
   height: 100%;
-  border-radius: 4px;
+  border-radius: 6px;
   display: flex;
   align-items: center;
-  padding-left: 8px;
-  font-size: 10px;
+  padding-left: 10px;
+  font-size: 11px;
   font-weight: 600;
   color: #fff;
   min-width: fit-content;
 }
 .demo-bar-pct {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
   text-align: right;
 }
@@ -759,256 +749,7 @@ svg .hit-area:hover ~ circle { r: 5; }
   .nav-tab { padding: 8px 12px; font-size: 12px; }
   .filter-pill { padding: 4px 10px; font-size: 11px; }
 }
-
-
-/* ── AUTH SCREEN ── */
-.auth-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: var(--bg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  transition: opacity 0.4s, visibility 0.4s;
-}
-.auth-overlay.hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-.auth-card {
-  width: 100%;
-  max-width: 400px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-elevated);
-  padding: 40px 32px;
-  text-align: center;
-}
-.auth-logo {
-  width: 56px;
-  height: 56px;
-  background: var(--red);
-  border-radius: var(--radius);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 20px;
-  margin: 0 auto 20px;
-}
-.auth-title {
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 4px;
-}
-.auth-subtitle {
-  font-size: 13px;
-  color: var(--text-muted);
-  margin-bottom: 28px;
-}
-.auth-form { display: flex; flex-direction: column; gap: 14px; }
-.auth-input {
-  width: 100%;
-  padding: 12px 16px;
-  font-size: 14px;
-  font-family: var(--font-body);
-  background: var(--bg-card-alt);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  color: var(--text);
-  outline: none;
-  transition: border-color 0.15s;
-  box-sizing: border-box;
-}
-.auth-input:focus {
-  border-color: var(--red);
-  box-shadow: 0 0 0 3px rgba(234,0,41,0.1);
-}
-.auth-input::placeholder { color: var(--text-muted); }
-.auth-btn {
-  width: 100%;
-  padding: 12px;
-  font-size: 14px;
-  font-weight: 600;
-  font-family: var(--font-body);
-  background: var(--red);
-  color: #fff;
-  border: none;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: background 0.15s, transform 0.1s;
-  margin-top: 4px;
-}
-.auth-btn:hover { background: #cc0024; }
-.auth-btn:active { transform: scale(0.98); }
-.auth-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-  transform: none;
-}
-.auth-links {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 18px;
-  font-size: 13px;
-}
-.auth-link {
-  color: var(--navy);
-  text-decoration: none;
-  cursor: pointer;
-  font-weight: 500;
-}
-.auth-link:hover { text-decoration: underline; }
-.auth-error {
-  background: rgba(234,0,41,0.08);
-  color: var(--red-soft);
-  font-size: 13px;
-  padding: 10px 14px;
-  border-radius: var(--radius-sm);
-  display: none;
-}
-.auth-error.visible { display: block; }
-.auth-success {
-  background: rgba(122,181,46,0.1);
-  color: var(--green);
-  font-size: 13px;
-  padding: 10px 14px;
-  border-radius: var(--radius-sm);
-  display: none;
-}
-.auth-success.visible { display: block; }
-.auth-divider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--text-muted);
-  font-size: 12px;
-  margin: 4px 0;
-}
-.auth-divider::before,
-.auth-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--border);
-}
-.auth-footer-text {
-  font-size: 11px;
-  color: var(--text-muted);
-  margin-top: 24px;
-  font-family: var(--font-mono);
-}
-/* Logout button in header */
-.logout-btn {
-  padding: 6px 14px;
-  font-size: 12px;
-  font-weight: 500;
-  font-family: var(--font-body);
-  color: var(--text-muted);
-  background: var(--bg-card-alt);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  cursor: pointer;
-  transition: all 0.15s;
-  white-space: nowrap;
-}
-.logout-btn:hover {
-  color: var(--red);
-  border-color: var(--red-soft);
-  background: rgba(234,0,41,0.06);
-}
-.user-greeting {
-  font-size: 12px;
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-}
-/* Loading spinner */
-.auth-spinner {
-  display: inline-block;
-  width: 18px;
-  height: 18px;
-  border: 2px solid rgba(255,255,255,0.3);
-  border-top-color: #fff;
-  border-radius: 50%;
-  animation: spin 0.6s linear infinite;
-  vertical-align: middle;
-  margin-right: 6px;
-}
-@keyframes spin { to { transform: rotate(360deg); } }
-
-  </style>
-</head>
-<body>
-
-
-<!-- ════════ AUTH SCREEN ════════ -->
-<div class="auth-overlay" id="auth-overlay">
-  <div class="auth-card">
-    <div class="auth-logo">V</div>
-
-    <!-- LOGIN FORM -->
-    <div id="form-login">
-      <div class="auth-title">Vileda Dashboard</div>
-      <div class="auth-subtitle">Inicia sesión para ver el reporte</div>
-      <div class="auth-error" id="login-error"></div>
-      <form class="auth-form" id="login-form" onsubmit="return false">
-        <input class="auth-input" type="email" id="login-email" placeholder="Correo electrónico" required autocomplete="email">
-        <input class="auth-input" type="password" id="login-password" placeholder="Contraseña" required autocomplete="current-password">
-        <button class="auth-btn" type="submit" id="login-btn">Iniciar sesión</button>
-      </form>
-      <div class="auth-links">
-        <a class="auth-link" onclick="showForm('signup')">Crear cuenta</a>
-        <a class="auth-link" onclick="showForm('reset')">Olvidé mi contraseña</a>
-      </div>
-    </div>
-
-    <!-- SIGNUP FORM -->
-    <div id="form-signup" style="display:none">
-      <div class="auth-title">Crear cuenta</div>
-      <div class="auth-subtitle">Regístrate para acceder al dashboard</div>
-      <div class="auth-error" id="signup-error"></div>
-      <form class="auth-form" id="signup-form" onsubmit="return false">
-        <input class="auth-input" type="text" id="signup-name" placeholder="Nombre completo" required autocomplete="name">
-        <input class="auth-input" type="email" id="signup-email" placeholder="Correo electrónico" required autocomplete="email">
-        <input class="auth-input" type="password" id="signup-password" placeholder="Contraseña (mín. 6 caracteres)" required minlength="6" autocomplete="new-password">
-        <button class="auth-btn" type="submit" id="signup-btn">Crear cuenta</button>
-      </form>
-      <div class="auth-links">
-        <a class="auth-link" onclick="showForm('login')">Ya tengo cuenta</a>
-      </div>
-    </div>
-
-    <!-- RESET PASSWORD FORM -->
-    <div id="form-reset" style="display:none">
-      <div class="auth-title">Restablecer contraseña</div>
-      <div class="auth-subtitle">Te enviaremos un enlace a tu correo</div>
-      <div class="auth-error" id="reset-error"></div>
-      <div class="auth-success" id="reset-success"></div>
-      <form class="auth-form" id="reset-form" onsubmit="return false">
-        <input class="auth-input" type="email" id="reset-email" placeholder="Correo electrónico" required autocomplete="email">
-        <button class="auth-btn" type="submit" id="reset-btn">Enviar enlace</button>
-      </form>
-      <div class="auth-links">
-        <a class="auth-link" onclick="showForm('login')">Volver al login</a>
-      </div>
-    </div>
-
-    <div class="auth-footer-text">Powered by IMA · Imagine Marketing Agency</div>
-  </div>
-</div>
-
-
-<!-- ════════ DASHBOARD (hidden until auth) ════════ -->
-<div id="dashboard-wrap" style="display:none">
-
+</style>
 
 <!-- TOOLTIP -->
 <div class="chart-tooltip" id="tooltip"></div>
@@ -1025,9 +766,6 @@ svg .hit-area:hover ~ circle { r: 5; }
   <div class="header-meta">
     <span><span class="dot"></span> Datos actualizados a Agosto 2026</span>
     <span class="powered-by">by IMA</span>
-  
-    <span class="user-greeting" id="user-greeting"></span>
-    <button class="logout-btn" onclick="doLogout()">Cerrar sesión</button>
   </div>
 </header>
 
@@ -1369,162 +1107,9 @@ svg .hit-area:hover ~ circle { r: 5; }
 
 <footer class="footer">
   <span>Dashboard generado por IMA · Imagine Marketing Agency</span>
-  <span>Fuente: TikTok Analytics + Metricool</span>
+  <span>Fuente: TikTok Ads API + Metricool</span>
 </footer>
 
-
-</div>
-
-<!-- Firebase Auth SDK -->
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script>
-// ══════════════════════════════════════════
-// ⚙️  FIREBASE CONFIG — REPLACE WITH YOUR VALUES
-// ══════════════════════════════════════════
-const firebaseConfig = {
-  apiKey: "AIzaSyB9ZY4TUBapHwXmIUX2b19yakU2TnGJZbM",
-  authDomain: "vileda-dashboard.firebaseapp.com",
-  projectId: "vileda-dashboard",
-  storageBucket: "vileda-dashboard.firebasestorage.app",
-  messagingSenderId: "837157012781",
-  appId: "1:837157012781:web:f990a0bbfcfb8dd5fcffa4"
-};
-
-// ⚙️  GOOGLE APPS SCRIPT WEB APP URL
-const USERS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyWS_LU1ary9FRCWwai4MxVkP87_YlJTeZ1Oudf9ZbOVhMiH5P65WzmQzN8LeETT3o/exec";
-// ══════════════════════════════════════════
-
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-
-// ── AUTH UI LOGIC ──
-function showForm(name) {
-  ['login','signup','reset'].forEach(f => {
-    document.getElementById('form-' + f).style.display = f === name ? 'block' : 'none';
-  });
-  // Clear errors
-  document.querySelectorAll('.auth-error, .auth-success').forEach(el => el.classList.remove('visible'));
-}
-
-function showError(formName, msg) {
-  const el = document.getElementById(formName + '-error');
-  el.textContent = msg;
-  el.classList.add('visible');
-}
-
-function setLoading(btn, loading) {
-  if (loading) {
-    btn.disabled = true;
-    btn.dataset.origText = btn.textContent;
-    btn.innerHTML = '<span class="auth-spinner"></span>Cargando...';
-  } else {
-    btn.disabled = false;
-    btn.textContent = btn.dataset.origText || btn.textContent;
-  }
-}
-
-// Log user to Google Sheets via Apps Script webhook
-function logUserToSheet(email, name, action) {
-  if (!USERS_WEBHOOK_URL || USERS_WEBHOOK_URL.startsWith('YOUR_')) return;
-  try {
-    fetch(USERS_WEBHOOK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({ email, name, action, timestamp: new Date().toISOString() })
-    }).catch(() => {}); // Fire and forget
-  } catch(e) {}
-}
-
-// LOGIN
-document.getElementById('login-form').addEventListener('submit', async () => {
-  const btn = document.getElementById('login-btn');
-  const email = document.getElementById('login-email').value.trim();
-  const password = document.getElementById('login-password').value;
-  document.querySelectorAll('.auth-error').forEach(el => el.classList.remove('visible'));
-  setLoading(btn, true);
-  try {
-    await auth.signInWithEmailAndPassword(email, password);
-    logUserToSheet(email, '', 'login');
-  } catch (err) {
-    const msgs = {
-      'auth/user-not-found': 'No existe una cuenta con este correo',
-      'auth/wrong-password': 'Contraseña incorrecta',
-      'auth/invalid-email': 'Correo no válido',
-      'auth/too-many-requests': 'Demasiados intentos. Espera un momento',
-      'auth/invalid-credential': 'Credenciales incorrectas'
-    };
-    showError('login', msgs[err.code] || 'Error: ' + err.message);
-    setLoading(btn, false);
-  }
-});
-
-// SIGNUP
-document.getElementById('signup-form').addEventListener('submit', async () => {
-  const btn = document.getElementById('signup-btn');
-  const name = document.getElementById('signup-name').value.trim();
-  const email = document.getElementById('signup-email').value.trim();
-  const password = document.getElementById('signup-password').value;
-  document.querySelectorAll('.auth-error').forEach(el => el.classList.remove('visible'));
-  setLoading(btn, true);
-  try {
-    const cred = await auth.createUserWithEmailAndPassword(email, password);
-    await cred.user.updateProfile({ displayName: name });
-    logUserToSheet(email, name, 'signup');
-  } catch (err) {
-    const msgs = {
-      'auth/email-already-in-use': 'Ya existe una cuenta con este correo',
-      'auth/weak-password': 'La contraseña debe tener al menos 6 caracteres',
-      'auth/invalid-email': 'Correo no válido'
-    };
-    showError('signup', msgs[err.code] || 'Error: ' + err.message);
-    setLoading(btn, false);
-  }
-});
-
-// RESET PASSWORD
-document.getElementById('reset-form').addEventListener('submit', async () => {
-  const btn = document.getElementById('reset-btn');
-  const email = document.getElementById('reset-email').value.trim();
-  document.querySelectorAll('.auth-error, .auth-success').forEach(el => el.classList.remove('visible'));
-  setLoading(btn, true);
-  try {
-    await auth.sendPasswordResetEmail(email);
-    const el = document.getElementById('reset-success');
-    el.textContent = 'Se envió el enlace a ' + email;
-    el.classList.add('visible');
-    setLoading(btn, false);
-  } catch (err) {
-    showError('reset', 'No se pudo enviar el enlace. Verifica el correo.');
-    setLoading(btn, false);
-  }
-});
-
-// AUTH STATE — gate the dashboard
-auth.onAuthStateChanged(user => {
-  const overlay = document.getElementById('auth-overlay');
-  const dashboard = document.getElementById('dashboard-wrap');
-  const greeting = document.getElementById('user-greeting');
-  if (user) {
-    overlay.classList.add('hidden');
-    dashboard.style.display = 'block';
-    if (greeting) greeting.textContent = user.displayName || user.email;
-  } else {
-    overlay.classList.remove('hidden');
-    dashboard.style.display = 'none';
-    showForm('login');
-  }
-});
-
-// LOGOUT
-function doLogout() {
-  auth.signOut();
-}
-</script>
-
-
-<!-- Dashboard Logic -->
 <script>
 // ── DATA_START ──
 const MONTHS = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago'];
@@ -1554,10 +1139,10 @@ const adsData = [
   {month:'Ene',mi:0,type:'Reconocimiento',cost:11897,imp:2521444,reach:2055753,clicks:3526,count:4},
   {month:'Ene',mi:0,type:'Visualizaciones',cost:5130,imp:328685,reach:115662,clicks:718,count:4},
   {month:'Ene',mi:0,type:'Ventas',cost:3568,imp:81233,reach:27582,clicks:8423,count:4},
-  {month:'Feb',mi:1,type:'Reconocimiento',cost:11553,imp:2494744,reach:1790300,clicks:3618,count:12},
+  {month:'Feb',mi:1,type:'Reconocimiento',cost:11312,imp:2730297,reach:790196,clicks:2611,count:12},
   {month:'Feb',mi:1,type:'Visualizaciones',cost:5184,imp:335037,reach:156186,clicks:432,count:4},
-  {month:'Feb',mi:1,type:'Ventas',cost:2953,imp:95966,reach:28255,clicks:5651,count:3},
-  {month:'Mar',mi:2,type:'Reconocimiento',cost:12588,imp:2686336,reach:2069256,clicks:3042,count:8},
+  {month:'Feb',mi:1,type:'Ventas',cost:3194,imp:99673,reach:16620,clicks:5959,count:3},
+  {month:'Mar',mi:2,type:'Reconocimiento',cost:12761,imp:2686336,reach:2069256,clicks:3042,count:8},
   {month:'Mar',mi:2,type:'Visualizaciones',cost:9747,imp:550957,reach:144560,clicks:861,count:7},
   {month:'Mar',mi:2,type:'Ventas',cost:1654,imp:28177,reach:10212,clicks:2880,count:3},
   {month:'Abr',mi:3,type:'Reconocimiento',cost:5419,imp:1106463,reach:894079,clicks:1132,count:3},
@@ -1569,9 +1154,9 @@ const adsData = [
   {month:'Jun',mi:5,type:'Reconocimiento',cost:12298,imp:2453976,reach:1852291,clicks:2426,count:9},
   {month:'Jun',mi:5,type:'Visualizaciones',cost:2044,imp:76948,reach:33762,clicks:97,count:3},
   {month:'Jun',mi:5,type:'Ventas',cost:4734,imp:92238,reach:24745,clicks:3507,count:2},
-  {month:'Jul',mi:6,type:'Reconocimiento',cost:18842,imp:3951000,reach:3845956,clicks:6878,count:4},
-  {month:'Jul',mi:6,type:'Visualizaciones',cost:5797,imp:65304,reach:64907,clicks:23,count:2},
-  {month:'Jul',mi:6,type:'Ventas',cost:4348,imp:10714,reach:8302,clicks:499,count:1},
+  {month:'Jul',mi:6,type:'Reconocimiento',cost:27748,imp:4913111,reach:1975508,clicks:6878,count:4},
+  {month:'Jul',mi:6,type:'Visualizaciones',cost:409,imp:16304,reach:10291,clicks:23,count:2},
+  {month:'Jul',mi:6,type:'Ventas',cost:831,imp:10714,reach:8044,clicks:499,count:1},
   {month:'Ago',mi:7,type:'Reconocimiento',cost:9395,imp:2348573,reach:1680607,clicks:2546,count:3},
   {month:'Ago',mi:7,type:'Visualizaciones',cost:4803,imp:284544,reach:89361,clicks:472,count:3},
   {month:'Ago',mi:7,type:'Ventas',cost:3335,imp:27635,reach:7989,clicks:5463,count:4}
@@ -1579,8 +1164,8 @@ const adsData = [
 
 const metricool = {
   months: ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago'],
-  inversion: [20595,19690,23989,16481,18909,19076,28987,17534],
-  impressions: [2931362,3165007,3265470,1543565,2478067,2623162,4027018,2660752],
+  inversion: [20595,19690,24163,16481,18909,19076,28987,17534],
+  impressions: [2931362,3165007,3265470,1543565,2478067,2623162,4940129,2660752],
   clicks: [18726,14417,12458,10610,9184,9667,16738,12563]
 };
 
@@ -2434,6 +2019,3 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ren
 </script>
 
 
-
-</body>
-</html>
