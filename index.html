@@ -1392,8 +1392,7 @@ const firebaseConfig = {
   appId: "1:837157012781:web:f990a0bbfcfb8dd5fcffa4"
 };
 
-
-// ⚙️  GOOGLE APPS SCRIPT WEB APP URL — REPLACE AFTER DEPLOYING
+// ⚙️  GOOGLE APPS SCRIPT WEB APP URL
 const USERS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyWS_LU1ary9FRCWwai4MxVkP87_YlJTeZ1Oudf9ZbOVhMiH5P65WzmQzN8LeETT3o/exec";
 // ══════════════════════════════════════════
 
@@ -1585,17 +1584,54 @@ const metricool = {
   clicks: [18726,14417,12458,10610,9184,9667,16738,12563]
 };
 
-const benchmarkData = [
-  {brand:'Vileda',engagement:10,views:45,likes:10,comments:15,posting:20,score:35,color:'var(--red)'},
-  {brand:'Reynera',engagement:10,views:30,likes:10,comments:10,posting:15,score:25,color:'var(--navy)'},
-  {brand:'Scrub Daddy',engagement:15,views:77,likes:25,comments:15,posting:33,score:12.5,color:'var(--green)'},
-  {brand:'Scotch-Brite',engagement:10,views:15,likes:10,comments:10,posting:12,score:12.5,color:'var(--blue)'}
+// Benchmark per-month [Ene..Ago] — null = sin datos ese mes
+const benchmarkMonthly = [
+  // Ene
+  [{brand:'Vileda',engagement:10,views:55,likes:10,comments:15,posting:80,score:34,color:'var(--red)'},{brand:'Reynera',engagement:10,views:95,likes:10,comments:10,posting:40,score:33,color:'var(--navy)'},{brand:'Scrub Daddy',engagement:65,views:95,likes:55,comments:25,posting:75,score:63,color:'var(--green)'},{brand:'Scotch-Brite',engagement:10,views:10,likes:10,comments:10,posting:90,score:26,color:'var(--blue)'}],
+  // Feb
+  [{brand:'Vileda',engagement:10,views:95,likes:15,comments:25,posting:90,score:35,color:'var(--red)'},{brand:'Reynera',engagement:10,views:95,likes:10,comments:10,posting:0,score:31.3,color:'var(--navy)'},{brand:'Scrub Daddy',engagement:25,views:95,likes:20,comments:25,posting:85,score:41.3,color:'var(--green)'},{brand:'Scotch-Brite',engagement:10,views:10,likes:10,comments:10,posting:60,score:10,color:'var(--blue)'}],
+  // Mar
+  [{brand:'Vileda',engagement:10,views:45,likes:10,comments:15,posting:20,score:35,color:'var(--red)'},{brand:'Reynera',engagement:10,views:30,likes:10,comments:10,posting:15,score:25,color:'var(--navy)'},{brand:'Scrub Daddy',engagement:15,views:77,likes:25,comments:15,posting:33,score:12.5,color:'var(--green)'},{brand:'Scotch-Brite',engagement:10,views:15,likes:10,comments:10,posting:12,score:12.5,color:'var(--blue)'}],
+  null, // Abr — sin datos
+  null, // May — sin datos
+  null, // Jun — sin datos
+  null, // Jul — sin datos
+  // Ago
+  [{brand:'Vileda',engagement:10,views:10,likes:10,comments:10,posting:67,score:21.4,color:'var(--red)'},{brand:'Reynera',engagement:10,views:25,likes:10,comments:10,posting:0,score:11,color:'var(--navy)'},{brand:'Scrub Daddy',engagement:15,views:95,likes:25,comments:60,posting:0,score:39,color:'var(--green)'},{brand:'Scotch-Brite',engagement:10,views:10,likes:10,comments:10,posting:78,score:23.6,color:'var(--blue)'}]
 ];
 
+// Demographics per-month [Ene..Ago]
 const demographics = {
-  gender: [{name:'Mujer',pct:79.3},{name:'Hombre',pct:20.7}],
-  age: [{name:'18–24',pct:9.7},{name:'25–34',pct:35.1},{name:'35–44',pct:14.2},{name:'45–54',pct:20.1},{name:'55+',pct:20.9}],
-  cities: [{name:'CDMX',pct:6.5},{name:'Playa del Carmen',pct:6.0},{name:'Dolores Hidalgo',pct:5.7},{name:'Guadalajara',pct:5.4},{name:'Tijuana',pct:2.8},{name:'Saltillo',pct:2.2},{name:'San Luis Potosí',pct:2.2},{name:'Mérida',pct:2.1}]
+  gender: [
+    [{name:'Mujer',pct:57.1},{name:'Hombre',pct:42.9}],
+    [{name:'Mujer',pct:78.2},{name:'Hombre',pct:21.8}],
+    [{name:'Mujer',pct:51.7},{name:'Hombre',pct:48.3}],
+    [{name:'Mujer',pct:48.4},{name:'Hombre',pct:51.6}],
+    [{name:'Mujer',pct:54.7},{name:'Hombre',pct:45.3}],
+    [{name:'Mujer',pct:9.6},{name:'Hombre',pct:90.4}],
+    [{name:'Mujer',pct:50.2},{name:'Hombre',pct:49.8}],
+    [{name:'Mujer',pct:79.3},{name:'Hombre',pct:20.7}]
+  ],
+  age: [
+    [{name:'18–24',pct:3.5},{name:'25–34',pct:19.1},{name:'35–44',pct:29.6},{name:'45–54',pct:26.9},{name:'55+',pct:20.9}],
+    [{name:'18–24',pct:3.9},{name:'25–34',pct:17.9},{name:'35–44',pct:32.7},{name:'45–54',pct:25.5},{name:'55+',pct:20.0}],
+    [{name:'18–24',pct:3.2},{name:'25–34',pct:18.5},{name:'35–44',pct:32.3},{name:'45–54',pct:20.4},{name:'55+',pct:25.6}],
+    [{name:'18–24',pct:5.5},{name:'25–34',pct:10.8},{name:'35–44',pct:22.0},{name:'45–54',pct:37.4},{name:'55+',pct:24.3}],
+    [{name:'18–24',pct:5.0},{name:'25–34',pct:14.1},{name:'35–44',pct:46.5},{name:'45–54',pct:16.3},{name:'55+',pct:18.1}],
+    [{name:'18–24',pct:2.7},{name:'25–34',pct:12.7},{name:'35–44',pct:35.6},{name:'45–54',pct:24.9},{name:'55+',pct:24.1}],
+    [{name:'18–24',pct:3.6},{name:'25–34',pct:23.6},{name:'35–44',pct:30.7},{name:'45–54',pct:21.8},{name:'55+',pct:20.3}],
+    [{name:'18–24',pct:9.7},{name:'25–34',pct:35.1},{name:'35–44',pct:14.2},{name:'45–54',pct:20.1},{name:'55+',pct:20.9}]
+  ],
+  cities: [
+    [{name:'CDMX',pct:19.4},{name:'Playa del Carmen',pct:12.8},{name:'Piedras Negras',pct:8.8},{name:'Dolores Hidalgo',pct:8.6},{name:'Tijuana',pct:8.5},{name:'Guadalajara',pct:7.2},{name:'Zapopan',pct:6.9},{name:'Puebla',pct:6.7}],
+    [{name:'CDMX',pct:8.6},{name:'Álvaro Obregón',pct:6.0},{name:'Piedras Negras',pct:5.8},{name:'Zapopan',pct:2.9},{name:'Guadalajara',pct:2.7},{name:'Tijuana',pct:2.7},{name:'Guadalupe',pct:2.6},{name:'Nogales',pct:2.4}],
+    [{name:'CDMX',pct:14.7},{name:'Piedras Negras',pct:13.0},{name:'Dolores Hidalgo',pct:13.0},{name:'Guadalajara',pct:6.4},{name:'San Luis Potosí',pct:5.8},{name:'Nogales',pct:5.3},{name:'Puebla',pct:5.3},{name:'Culiacán',pct:4.5}],
+    [{name:'Dolores Hidalgo',pct:9.5},{name:'Playa del Carmen',pct:5.4},{name:'Álvaro Obregón',pct:5.4},{name:'CDMX',pct:5.0},{name:'Piedras Negras',pct:5.0},{name:'Guatemala',pct:4.9},{name:'Puerto Vallarta',pct:4.7},{name:'Tijuana',pct:2.3}],
+    [{name:'Puerto Vallarta',pct:5.3},{name:'Guadalajara',pct:2.4},{name:'Dolores Hidalgo',pct:1.9},{name:'Chimalhuacán',pct:1.9},{name:'Guatemala',pct:1.8},{name:'Querétaro',pct:1.8},{name:'Lima',pct:1.7},{name:'CDMX',pct:1.5}],
+    [{name:'CDMX',pct:8.7},{name:'Jalisco',pct:4.3},{name:'Tijuana',pct:3.6},{name:'Toluca',pct:2.7},{name:'Culiacán',pct:2.5},{name:'Edo. Mex',pct:2.2},{name:'Morelia',pct:2.2},{name:'Querétaro',pct:2.0}],
+    [{name:'Lima',pct:11.3},{name:'CDMX',pct:6.3},{name:'Chimalhuacán',pct:6.1},{name:'Puerto Vallarta',pct:5.7},{name:'Tijuana',pct:3.7},{name:'Guadalajara',pct:2.8},{name:'Puebla',pct:2.4},{name:'Zapopan',pct:2.3}],
+    [{name:'Guatemala',pct:10.0},{name:'Lima',pct:9.7},{name:'CDMX',pct:6.1},{name:'Querétaro',pct:3.0},{name:'Toluca',pct:2.1},{name:'Guadalajara',pct:2.1},{name:'Mérida',pct:1.8},{name:'Oaxaca',pct:1.8}]
+  ]
 };
 
 const videoRetention = {
@@ -2135,21 +2171,45 @@ function renderAll() {
     slTotal.appendChild(div);
   });
 
-  // ── Demographics (filter-aware title) ──
+  // ── Demographics (filter-aware — average across selected months) ──
+  const demoMonths = fi.length > 0 ? fi : [7]; // default Ago
+  const demoMonthNames = demoMonths.map(i => MONTHS[i]);
+  const demoLabel = allSelected ? 'Ene–Ago 2026' : demoMonths.length === 1 ? `${MONTHS[demoMonths[0]]} 2026` : periodText;
+
   const audTitle = document.getElementById('audience-title');
-  if (audTitle) audTitle.textContent = `Perfil de Audiencia — Snapshot más reciente (${allSelected ? 'Ago 2026' : 'datos no varían por mes'})`;
+  if (audTitle) audTitle.textContent = `Perfil de Audiencia — ${demoLabel}`;
+
+  // Helper: average an array of per-month demographic arrays across selected months
+  function avgDemo(perMonthArr, months) {
+    const selected = months.map(i => perMonthArr[i]).filter(Boolean);
+    if (selected.length === 0) return perMonthArr[perMonthArr.length - 1] || [];
+    if (selected.length === 1) return selected[0];
+    const merged = {};
+    selected.forEach(arr => arr.forEach(d => {
+      if (!merged[d.name]) merged[d.name] = {name: d.name, total: 0, count: 0};
+      merged[d.name].total += d.pct;
+      merged[d.name].count++;
+    }));
+    // Preserve order from first selected month
+    const order = selected[0].map(d => d.name);
+    return order.map(name => ({name, pct: Math.round((merged[name].total / selected.length) * 10) / 10}));
+  }
+
+  const avgGender = avgDemo(demographics.gender, demoMonths);
+  const avgAge = avgDemo(demographics.age, demoMonths);
+  const avgCities = avgDemo(demographics.cities, demoMonths);
 
   const genderTitle = document.querySelector('#demo-gender-card .chart-title');
-  if (genderTitle) genderTitle.textContent = `Género (Ago 2026)`;
+  if (genderTitle) genderTitle.textContent = `Género (${demoLabel})`;
   const ageTitle = document.querySelector('#demo-age-card .chart-title');
-  if (ageTitle) ageTitle.textContent = `Edad (Ago 2026)`;
+  if (ageTitle) ageTitle.textContent = `Edad (${demoLabel})`;
 
-  drawGenderChart('chart-gender', demographics.gender);
+  drawGenderChart('chart-gender', avgGender);
 
   const ageBars = document.getElementById('age-bars');
   ageBars.innerHTML = '';
   const ageColors = [getCS('--blue'), getCS('--navy'), getCS('--green'), getCS('--red'), '#9966cc'];
-  demographics.age.forEach((d, i) => {
+  avgAge.forEach((d, i) => {
     const div = document.createElement('div');
     div.className = 'demo-bar-row';
     div.innerHTML = `<span class="demo-bar-name">${d.name}</span>
@@ -2160,7 +2220,7 @@ function renderAll() {
 
   const cityBars = document.getElementById('city-bars');
   cityBars.innerHTML = '';
-  demographics.cities.forEach((d, i) => {
+  avgCities.forEach((d, i) => {
     const div = document.createElement('div');
     div.className = 'demo-bar-row';
     div.innerHTML = `<span class="demo-bar-name">${d.name}</span>
@@ -2169,9 +2229,33 @@ function renderAll() {
     cityBars.appendChild(div);
   });
 
-  // ── Benchmark (filter-aware title) ──
+  // ── Benchmark (filter-aware — average across selected months with data) ──
+  const bmSelectedMonths = fi.length > 0 ? fi : [0,1,2,3,4,5,6,7];
+  const bmValid = bmSelectedMonths.filter(i => benchmarkMonthly[i] !== null);
   const bmTitle = document.getElementById('benchmark-title');
-  if (bmTitle) bmTitle.textContent = `Benchmark Competitivo — Datos disponibles Dic 2025–Mar 2026`;
+
+  let benchmarkData;
+  if (bmValid.length === 0) {
+    if (bmTitle) bmTitle.textContent = `Benchmark Competitivo — Sin datos para los meses seleccionados`;
+    benchmarkData = [];
+  } else {
+    const bmMonthNames = bmValid.map(i => MONTHS[i]);
+    const bmPeriod = bmValid.length === 1 ? `${MONTHS[bmValid[0]]} 2026` : bmMonthNames.join(', ');
+    if (bmTitle) bmTitle.textContent = `Benchmark Competitivo — ${bmPeriod}`;
+
+    // Average metrics across valid months per brand
+    const brands = benchmarkMonthly[bmValid[0]].map(b => b.brand);
+    const colors = benchmarkMonthly[bmValid[0]].map(b => b.color);
+    benchmarkData = brands.map((brand, bi) => {
+      const metrics = {};
+      ['engagement','views','likes','comments','posting','score'].forEach(m => {
+        const vals = bmValid.map(mi => benchmarkMonthly[mi][bi][m]);
+        metrics[m] = Math.round((vals.reduce((a,b) => a+b, 0) / vals.length) * 10) / 10;
+      });
+      return {brand, color: colors[bi], ...metrics};
+    });
+  }
+
   const bmCards = document.getElementById('benchmark-cards');
   bmCards.innerHTML = '';
   const bmMetrics = ['engagement','views','likes','comments','posting'];
@@ -2196,6 +2280,7 @@ function renderAll() {
 
   const bmSvg = document.getElementById('chart-benchmark');
   bmSvg.innerHTML = '';
+  if (benchmarkData.length > 0) {
   const bmW = 720, bmH = 240;
   const bmPad = {t:20, r:20, b:40, l:100};
   const bmCW = bmW - bmPad.l - bmPad.r;
@@ -2225,6 +2310,7 @@ function renderAll() {
     bmSvg.appendChild(svgEl('text', {x:x+14, y:bmH-7, class:'axis-label', 'font-size':'10'}));
     bmSvg.lastChild.textContent = brand.brand;
   });
+  }
 
   // ── Video Retention Funnel ──
   const funnelWrap = document.getElementById('funnel-wrap');
@@ -2347,7 +2433,7 @@ observer.observe(document.documentElement, {attributes: true, attributeFilter: [
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderAll);
 </script>
 
-</body></html>
+
 
 </body>
 </html>
