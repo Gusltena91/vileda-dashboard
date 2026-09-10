@@ -698,6 +698,60 @@ svg .hit-area:hover ~ circle { r: 5; }
 .score-month-pill .smp-val.score-fair { color: #e8a020; }
 .score-month-pill .smp-val.score-low { color: var(--red-soft); }
 
+/* ── RETENTION FUNNEL ── */
+.funnel-wrap {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  padding: 20px 0 8px;
+}
+.funnel-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  max-width: 160px;
+  min-width: 0;
+}
+.funnel-bar {
+  width: 100%;
+  border-radius: 6px 6px 0 0;
+  transition: height 0.4s ease;
+  position: relative;
+}
+.funnel-pct {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.funnel-abs {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.funnel-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 8px 4px 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  letter-spacing: 0.3px;
+}
+.funnel-drop {
+  font-size: 10px;
+  color: var(--red-soft);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
 @media (max-width: 500px) {
   body { padding: 0 16px; }
   .kpi-grid { grid-template-columns: 1fr 1fr; }
@@ -1209,6 +1263,29 @@ svg .hit-area:hover ~ circle { r: 5; }
   <div class="insight-box">
     <strong>Nota estratégica:</strong> La reducción de clics a partir de Marzo refleja el giro estratégico hacia campañas de <strong>Ventas</strong> (conversión directa) sobre Reconocimiento (awareness). El CPM sube en Ventas pero el valor por clic es mayor al estar orientado a compra final. Julio tuvo el mayor spike de inversión ($29K) alineado con el pico de views orgánicas.
   </div>
+
+  <!-- Video Retention Funnel -->
+  <div class="chart-card full" style="margin-top:16px">
+    <div class="chart-header">
+      <span class="chart-title" id="funnel-title">Funnel de Retención de Video</span>
+      <span class="badge badge-navy" id="funnel-badge">Promedio Ene–Ago</span>
+    </div>
+    <div class="funnel-wrap" id="funnel-wrap"></div>
+    <div class="insight-box" id="funnel-insight" style="margin-top:12px"></div>
+  </div>
+
+  <!-- CPM / CPC Trends -->
+  <div class="chart-card full" style="margin-top:16px">
+    <div class="chart-header">
+      <span class="chart-title">CPM y CPC — Tendencia mensual</span>
+      <div class="chart-legend">
+        <span class="chart-legend-item"><span class="chart-legend-dot" style="background:var(--navy)"></span>CPM (MXN)</span>
+        <span class="chart-legend-item"><span class="chart-legend-dot" style="background:var(--green)"></span>CPC (MXN)</span>
+      </div>
+    </div>
+    <svg id="chart-cpm-cpc" viewBox="0 0 720 220" width="100%" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="insight-box" id="cpmcpc-insight" style="margin-top:12px"></div>
+  </div>
 </section>
 
 <!-- ════════ SOCIAL LISTENING ════════ -->
@@ -1243,7 +1320,7 @@ svg .hit-area:hover ~ circle { r: 5; }
 
 <!-- ════════ AUDIENCE ════════ -->
 <section class="section" id="sec-audience">
-  <p class="section-title">Perfil de Audiencia — Datos más recientes</p>
+  <p class="section-title" id="audience-title">Perfil de Audiencia — Datos más recientes</p>
 
   <div class="chart-row">
     <div class="chart-card" id="demo-gender-card">
@@ -1274,7 +1351,7 @@ svg .hit-area:hover ~ circle { r: 5; }
 
 <!-- ════════ BENCHMARK ════════ -->
 <section class="section" id="sec-benchmark">
-  <p class="section-title">Benchmark Competitivo — Datos disponibles Dic 2025–Mar 2026</p>
+  <p class="section-title" id="benchmark-title">Benchmark Competitivo — Datos disponibles Dic 2025–Mar 2026</p>
 
   <div class="benchmark-grid" id="benchmark-cards"></div>
 
@@ -1307,18 +1384,16 @@ svg .hit-area:hover ~ circle { r: 5; }
 // ⚙️  FIREBASE CONFIG — REPLACE WITH YOUR VALUES
 // ══════════════════════════════════════════
 const firebaseConfig = {
-  apiKey: "AIzaSyB9ZY4TUBapHwXmIUX2b19yakU2TnGJZbM",
-  authDomain: "vileda-dashboard.firebaseapp.com",
-  projectId: "vileda-dashboard",
-  storageBucket: "vileda-dashboard.firebasestorage.app",
-  messagingSenderId: "837157012781",
-  appId: "1:837157012781:web:f990a0bbfcfb8dd5fcffa4"
-  
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.firebasestorage.app",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
 };
 
-
 // ⚙️  GOOGLE APPS SCRIPT WEB APP URL — REPLACE AFTER DEPLOYING
-const USERS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyWS_LU1ary9FRCWwai4MxVkP87_YlJTeZ1Oudf9ZbOVhMiH5P65WzmQzN8LeETT3o/exec";
+const USERS_WEBHOOK_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL";
 // ══════════════════════════════════════════
 
 firebase.initializeApp(firebaseConfig);
@@ -1435,8 +1510,6 @@ auth.onAuthStateChanged(user => {
     overlay.classList.add('hidden');
     dashboard.style.display = 'block';
     if (greeting) greeting.textContent = user.displayName || user.email;
-    // Trigger dashboard render once visible
-    if (typeof renderAll === 'function') setTimeout(renderAll, 50);
   } else {
     overlay.classList.remove('hidden');
     dashboard.style.display = 'none';
@@ -2061,7 +2134,15 @@ function renderAll() {
     slTotal.appendChild(div);
   });
 
-  // ── Demographics (static — not month-dependent) ──
+  // ── Demographics (filter-aware title) ──
+  const audTitle = document.getElementById('audience-title');
+  if (audTitle) audTitle.textContent = `Perfil de Audiencia — Snapshot más reciente (${allSelected ? 'Ago 2026' : 'datos no varían por mes'})`;
+
+  const genderTitle = document.querySelector('#demo-gender-card .chart-title');
+  if (genderTitle) genderTitle.textContent = `Género (Ago 2026)`;
+  const ageTitle = document.querySelector('#demo-age-card .chart-title');
+  if (ageTitle) ageTitle.textContent = `Edad (Ago 2026)`;
+
   drawGenderChart('chart-gender', demographics.gender);
 
   const ageBars = document.getElementById('age-bars');
@@ -2087,7 +2168,9 @@ function renderAll() {
     cityBars.appendChild(div);
   });
 
-  // ── Benchmark (static) ──
+  // ── Benchmark (filter-aware title) ──
+  const bmTitle = document.getElementById('benchmark-title');
+  if (bmTitle) bmTitle.textContent = `Benchmark Competitivo — Datos disponibles Dic 2025–Mar 2026`;
   const bmCards = document.getElementById('benchmark-cards');
   bmCards.innerHTML = '';
   const bmMetrics = ['engagement','views','likes','comments','posting'];
@@ -2141,6 +2224,71 @@ function renderAll() {
     bmSvg.appendChild(svgEl('text', {x:x+14, y:bmH-7, class:'axis-label', 'font-size':'10'}));
     bmSvg.lastChild.textContent = brand.brand;
   });
+
+  // ── Video Retention Funnel ──
+  const funnelWrap = document.getElementById('funnel-wrap');
+  if (funnelWrap) {
+    funnelWrap.innerHTML = '';
+    const retKeys = ['v25','v50','v75','v100'];
+    const retLabels = ['25%','50%','75%','100%'];
+    const retColors = [getCS('--blue'), getCS('--navy'), '#9966cc', getCS('--red')];
+    // Sum filtered months
+    const retSums = retKeys.map(k => fi.reduce((s,i) => s + videoRetention[k][i], 0));
+    const maxRet = Math.max(retSums[0], 1);
+    const barMaxH = 140;
+
+    retKeys.forEach((k, idx) => {
+      const val = retSums[idx];
+      const pct = maxRet > 0 ? (val / maxRet * 100) : 0;
+      const h = (pct / 100) * barMaxH;
+      const dropPct = idx > 0 ? Math.round((1 - val / retSums[idx-1]) * 100) : 0;
+
+      const stage = document.createElement('div');
+      stage.className = 'funnel-stage';
+      stage.innerHTML = `
+        <div class="funnel-pct">${Math.round(pct)}%</div>
+        <div class="funnel-abs">${fmt(val)}</div>
+        <div class="funnel-bar" style="height:${Math.max(h,4)}px;background:${retColors[idx]}"></div>
+        <div class="funnel-label">V${retLabels[idx]}</div>
+        ${idx > 0 ? `<div class="funnel-drop">-${dropPct}%</div>` : ''}`;
+      funnelWrap.appendChild(stage);
+    });
+
+    // Update badge and insight
+    const fBadge = document.getElementById('funnel-badge');
+    if (fBadge) fBadge.textContent = allSelected ? 'Promedio Ene–Ago' : periodText;
+    const fInsight = document.getElementById('funnel-insight');
+    if (fInsight) {
+      const completionRate = retSums[0] > 0 ? (retSums[3] / retSums[0] * 100).toFixed(1) : 0;
+      const halfRate = retSums[0] > 0 ? (retSums[1] / retSums[0] * 100).toFixed(1) : 0;
+      fInsight.innerHTML = `<strong>Retención:</strong> De los ${fmt(retSums[0])} espectadores que llegan al 25% del video, <strong>${halfRate}%</strong> alcanzan la mitad y <strong>${completionRate}%</strong> lo completan. ${parseFloat(completionRate) > 25 ? 'Tasa de finalización saludable — el contenido mantiene la atención.' : 'Oportunidad de mejorar hooks y pacing para retener más allá del primer cuarto.'}`;
+    }
+  }
+
+  // ── CPM / CPC Trends ──
+  const cpmData = [];
+  const cpcData = [];
+  fi.forEach(i => {
+    const monthAds = adsData.filter(d => d.mi === i);
+    const totalCost = monthAds.reduce((s,d) => s + d.cost, 0);
+    const totalImp = monthAds.reduce((s,d) => s + d.imp, 0);
+    const totalClicks = monthAds.reduce((s,d) => s + d.clicks, 0);
+    cpmData.push(totalImp > 0 ? (totalCost / totalImp) * 1000 : 0);
+    cpcData.push(totalClicks > 0 ? totalCost / totalClicks : 0);
+  });
+  drawLineChart('chart-cpm-cpc', [
+    {values: cpmData, color: getCS('--navy'), area: false, name: 'CPM'},
+    {values: cpcData, color: getCS('--green'), area: false, name: 'CPC'}
+  ], fLabels, {minZero: true, fmtFn: v => '$' + v.toFixed(2)});
+
+  const cpcInsight = document.getElementById('cpmcpc-insight');
+  if (cpcInsight && cpmData.length > 0) {
+    const avgCPM = cpmData.reduce((a,b)=>a+b,0) / cpmData.length;
+    const avgCPC = cpcData.reduce((a,b)=>a+b,0) / cpcData.length;
+    const lastCPM = cpmData[cpmData.length-1];
+    const lastCPC = cpcData[cpcData.length-1];
+    cpcInsight.innerHTML = `<strong>Eficiencia:</strong> CPM promedio <strong>$${avgCPM.toFixed(2)} MXN</strong>, CPC promedio <strong>$${avgCPC.toFixed(2)} MXN</strong>. ${lastCPM < avgCPM ? 'El CPM del último mes está por debajo del promedio — buena eficiencia de alcance.' : 'El CPM del último mes está por encima del promedio — monitorear la segmentación.'} El CPC bajo refleja la estrategia de conversión donde cada clic tiene mayor intención de compra.`;
+  }
 }
 
 // ── TAB NAVIGATION ──
@@ -2190,21 +2338,15 @@ document.getElementById('filter-bar').addEventListener('click', e => {
 });
 
 // ── INIT ──
-// Defer initial render until dashboard is visible (after auth)
-function tryRender() {
-  if (document.getElementById('dashboard-wrap').style.display !== 'none') {
-    renderAll();
-  } else {
-    setTimeout(tryRender, 200);
-  }
-}
-tryRender();
+renderAll();
 
 // Re-render on theme change
 const observer = new MutationObserver(() => renderAll());
 observer.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderAll);
 </script>
+
+</body></html>
 
 </body>
 </html>
