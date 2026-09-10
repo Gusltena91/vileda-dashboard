@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vileda TikTok 2026 — Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+
+
+
+:root {
+  --red: #ea0029;
+  --red-soft: #f2335a;
+  --green: #7ab52e;
+  --green-soft: #99c440;
+  --blue: #1cbcef;
+  --blue-soft: #4dcdf3;
+  --navy: #313f82;
+  --navy-deep: #232d5e;
+
+  --bg: #f6f7fa;
+  --bg-card: #ffffff;
+  --bg-card-alt: #f0f2f7;
+  --text: #1a1e2e;
+  --text-secondary: #5a6078;
+  --text-muted: #8b90a5;
+  --border: #e2e5ee;
+  --border-light: #eceef4;
+  --shadow-card: 0 1px 3px rgba(49,63,130,0.06), 0 1px 2px rgba(49,63,130,0.04);
+  --shadow-elevated: 0 4px 12px rgba(49,63,130,0.08), 0 2px 4px rgba(49,63,130,0.04);
+
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Space Mono', 'SF Mono', monospace;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1118;
+    --bg-card: #1a1d2b;
+    --bg-card-alt: #222538;
+    --text: #e8eaf0;
+    --text-secondary: #a0a5be;
+    --text-muted: #6b7090;
+    --border: #2a2e42;
+    --border-light: #232740;
+    --shadow-card: 0 1px 3px rgba(0,0,0,0.2), 0 1px 2px rgba(0,0,0,0.15);
+    --shadow-elevated: 0 4px 12px rgba(0,0,0,0.3), 0 2px 4px rgba(0,0,0,0.2);
+    --red-soft: #ff4d6e;
+    --green-soft: #a8d44f;
+    --blue-soft: #5dd8ff;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1118;
+  --bg-card: #1a1d2b;
+  --bg-card-alt: #222538;
+  --text: #e8eaf0;
+  --text-secondary: #a0a5be;
+  --text-muted: #6b7090;
+  --border: #2a2e42;
+  --border-light: #232740;
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.2), 0 1px 2px rgba(0,0,0,0.15);
+  --shadow-elevated: 0 4px 12px rgba(0,0,0,0.3), 0 2px 4px rgba(0,0,0,0.2);
+  --red-soft: #ff4d6e;
+  --green-soft: #a8d44f;
+  --blue-soft: #5dd8ff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  padding: 0 20px;
+  padding-block: 0;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HEADER ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.logo-mark {
+  width: 42px;
+  height: 42px;
+  background: var(--red);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.5px;
+}
+.header-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+.header-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.header-meta .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  display: inline-block;
+}
+.powered-by {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  letter-spacing: 0.3px;
+}
+
+/* ── NAV TABS ── */
+.nav-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 16px 0 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.nav-tab {
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: var(--font-body);
+  transition: color 0.15s, border-color 0.15s;
+}
+.nav-tab:hover { color: var(--text-secondary); }
+.nav-tab.active {
+  color: var(--red);
+  border-bottom-color: var(--red);
+  font-weight: 600;
+}
+
+/* ── SECTIONS ── */
+.section { display: none; padding: 24px 0 40px; }
+.section.active { display: block; }
+.section-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  font-family: var(--font-mono);
+}
+
+/* ── KPI CARDS ── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-card);
+}
+.kpi-label {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+}
+.kpi-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.kpi-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-top: 6px;
+}
+.kpi-trend.up { color: var(--green); background: rgba(122,181,46,0.1); }
+.kpi-trend.down { color: var(--red-soft); background: rgba(234,0,41,0.08); }
+
+/* ── CHART CONTAINERS ── */
+.chart-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+@media (max-width: 700px) {
+  .chart-row { grid-template-columns: 1fr; }
+}
+.chart-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+}
+.chart-card.full { grid-column: 1 / -1; }
+.chart-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.chart-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.chart-legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.chart-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.chart-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+/* ── SVG CHARTS ── */
+svg text {
+  font-family: var(--font-mono);
+  fill: var(--text-muted);
+}
+svg .grid-line {
+  stroke: var(--border-light);
+  stroke-width: 1;
+}
+svg .axis-label {
+  font-size: 10px;
+  fill: var(--text-muted);
+}
+svg .data-label {
+  font-size: 10px;
+  fill: var(--text-secondary);
+  font-weight: 500;
+}
+svg .chart-line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+svg .hit-area { pointer-events: all; cursor: default; }
+svg .hit-area:hover ~ circle { r: 5; }
+
+/* ── TABLES ── */
+.data-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-light);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.data-table th {
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+  background: var(--bg-card-alt);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+.data-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-secondary);
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: var(--bg-card-alt); }
+.data-table .num { text-align: right; font-family: var(--font-mono); font-size: 12px; }
+.data-table .highlight { color: var(--text); font-weight: 600; }
+
+/* ── PILLS / BADGES ── */
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+.badge-red { background: rgba(234,0,41,0.1); color: var(--red-soft); }
+.badge-green { background: rgba(122,181,46,0.12); color: var(--green); }
+.badge-blue { background: rgba(28,188,239,0.12); color: var(--blue); }
+.badge-navy { background: rgba(49,63,130,0.1); color: var(--navy); }
+
+/* ── SOCIAL LISTENING BARS ── */
+.sl-bar-group { margin-bottom: 10px; }
+.sl-bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.sl-bar-label span:first-child { color: var(--text-secondary); font-weight: 500; }
+.sl-bar-label span:last-child { color: var(--text-muted); font-family: var(--font-mono); font-size: 11px; }
+.sl-bar-track {
+  height: 8px;
+  background: var(--bg-card-alt);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.sl-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s ease;
+}
+
+/* ── BENCHMARK RADAR ── */
+.benchmark-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+.benchmark-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+}
+.benchmark-brand {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.benchmark-score-bar { margin-bottom: 8px; }
+.benchmark-score-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-bottom: 3px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+.benchmark-score-track {
+  height: 6px;
+  background: var(--bg-card-alt);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.benchmark-score-fill {
+  height: 100%;
+  border-radius: 3px;
+}
+
+/* ── DEMOGRAPHIC PILLS ── */
+.demo-section { margin-bottom: 24px; }
+.demo-section-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-family: var(--font-mono);
+}
+.demo-bars { display: flex; flex-direction: column; gap: 8px; }
+.demo-bar-row {
+  display: grid;
+  grid-template-columns: 100px 1fr 50px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+.demo-bar-name { color: var(--text-secondary); font-weight: 500; }
+.demo-bar-track {
+  height: 20px;
+  background: var(--bg-card-alt);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.demo-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #fff;
+  min-width: fit-content;
+}
+.demo-bar-pct {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* ── CONTENT SCORE ── */
+.content-score-wrap {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.score-ring {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+}
+.score-ring svg { transform: rotate(-90deg); }
+.score-ring-value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -1px;
+}
+.score-ring-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-family: var(--font-mono);
+}
+.score-breakdown {
+  flex: 1;
+  min-width: 200px;
+}
+.score-factor {
+  display: grid;
+  grid-template-columns: 120px 1fr 40px;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 12px;
+}
+.score-factor:last-child { border-bottom: none; }
+.score-factor-name { color: var(--text-secondary); font-weight: 500; }
+.score-factor-bar {
+  height: 6px;
+  background: var(--bg-card-alt);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.score-factor-fill {
+  height: 100%;
+  border-radius: 3px;
+}
+.score-factor-val {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* ── INSIGHT CALLOUT ── */
+.insight-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 14px 18px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.insight-box strong { color: var(--text); }
+
+/* ── FOOTER ── */
+.footer {
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+/* ── MONTH FILTER BAR ── */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  flex-wrap: wrap;
+}
+.filter-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  margin-right: 4px;
+}
+.filter-pill {
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.15s;
+  white-space: nowrap;
+  user-select: none;
+}
+.filter-pill:hover { border-color: var(--red-soft); color: var(--text); }
+.filter-pill.active {
+  background: var(--red);
+  color: #fff;
+  border-color: var(--red);
+  font-weight: 600;
+}
+.filter-pill.all-btn {
+  background: var(--bg-card-alt);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.3px;
+}
+.filter-pill.all-btn.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+/* ── TOOLTIP ── */
+.chart-tooltip {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  box-shadow: var(--shadow-elevated);
+  font-size: 12px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+  max-width: 220px;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.chart-tooltip.visible { opacity: 1; }
+.chart-tooltip .tt-label {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+.chart-tooltip .tt-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.chart-tooltip .tt-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.chart-tooltip .tt-value {
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ── SCORE PER-MONTH GRID ── */
+.score-month-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+.score-month-pill {
+  text-align: center;
+  padding: 10px 6px;
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-family: var(--font-mono);
+}
+.score-month-pill .smp-month {
+  color: var(--text-muted);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.score-month-pill .smp-val {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+  margin-top: 2px;
+}
+.score-month-pill .smp-val.score-excellent { color: var(--green); }
+.score-month-pill .smp-val.score-good { color: var(--green-soft); }
+.score-month-pill .smp-val.score-fair { color: #e8a020; }
+.score-month-pill .smp-val.score-low { color: var(--red-soft); }
+
+@media (max-width: 500px) {
+  body { padding: 0 16px; }
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .kpi-value { font-size: 22px; }
+  .nav-tab { padding: 8px 12px; font-size: 12px; }
+  .filter-pill { padding: 4px 10px; font-size: 11px; }
+}
+
+
+/* ── AUTH SCREEN ── */
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  transition: opacity 0.4s, visibility 0.4s;
+}
+.auth-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-elevated);
+  padding: 40px 32px;
+  text-align: center;
+}
+.auth-logo {
+  width: 56px;
+  height: 56px;
+  background: var(--red);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 20px;
+  margin: 0 auto 20px;
+}
+.auth-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.auth-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+.auth-form { display: flex; flex-direction: column; gap: 14px; }
+.auth-input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-family: var(--font-body);
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s;
+  box-sizing: border-box;
+}
+.auth-input:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(234,0,41,0.1);
+}
+.auth-input::placeholder { color: var(--text-muted); }
+.auth-btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  background: var(--red);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  margin-top: 4px;
+}
+.auth-btn:hover { background: #cc0024; }
+.auth-btn:active { transform: scale(0.98); }
+.auth-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+.auth-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 18px;
+  font-size: 13px;
+}
+.auth-link {
+  color: var(--navy);
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: 500;
+}
+.auth-link:hover { text-decoration: underline; }
+.auth-error {
+  background: rgba(234,0,41,0.08);
+  color: var(--red-soft);
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  display: none;
+}
+.auth-error.visible { display: block; }
+.auth-success {
+  background: rgba(122,181,46,0.1);
+  color: var(--green);
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  display: none;
+}
+.auth-success.visible { display: block; }
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: 12px;
+  margin: 4px 0;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.auth-footer-text {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 24px;
+  font-family: var(--font-mono);
+}
+/* Logout button in header */
+.logout-btn {
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: var(--font-body);
+  color: var(--text-muted);
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.logout-btn:hover {
+  color: var(--red);
+  border-color: var(--red-soft);
+  background: rgba(234,0,41,0.06);
+}
+.user-greeting {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+/* Loading spinner */
+.auth-spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+  </style>
+</head>
+<body>
+
+
+<!-- ════════ AUTH SCREEN ════════ -->
+<div class="auth-overlay" id="auth-overlay">
+  <div class="auth-card">
+    <div class="auth-logo">V</div>
+
+    <!-- LOGIN FORM -->
+    <div id="form-login">
+      <div class="auth-title">Vileda Dashboard</div>
+      <div class="auth-subtitle">Inicia sesión para ver el reporte</div>
+      <div class="auth-error" id="login-error"></div>
+      <form class="auth-form" id="login-form" onsubmit="return false">
+        <input class="auth-input" type="email" id="login-email" placeholder="Correo electrónico" required autocomplete="email">
+        <input class="auth-input" type="password" id="login-password" placeholder="Contraseña" required autocomplete="current-password">
+        <button class="auth-btn" type="submit" id="login-btn">Iniciar sesión</button>
+      </form>
+      <div class="auth-links">
+        <a class="auth-link" onclick="showForm('signup')">Crear cuenta</a>
+        <a class="auth-link" onclick="showForm('reset')">Olvidé mi contraseña</a>
+      </div>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div id="form-signup" style="display:none">
+      <div class="auth-title">Crear cuenta</div>
+      <div class="auth-subtitle">Regístrate para acceder al dashboard</div>
+      <div class="auth-error" id="signup-error"></div>
+      <form class="auth-form" id="signup-form" onsubmit="return false">
+        <input class="auth-input" type="text" id="signup-name" placeholder="Nombre completo" required autocomplete="name">
+        <input class="auth-input" type="email" id="signup-email" placeholder="Correo electrónico" required autocomplete="email">
+        <input class="auth-input" type="password" id="signup-password" placeholder="Contraseña (mín. 6 caracteres)" required minlength="6" autocomplete="new-password">
+        <button class="auth-btn" type="submit" id="signup-btn">Crear cuenta</button>
+      </form>
+      <div class="auth-links">
+        <a class="auth-link" onclick="showForm('login')">Ya tengo cuenta</a>
+      </div>
+    </div>
+
+    <!-- RESET PASSWORD FORM -->
+    <div id="form-reset" style="display:none">
+      <div class="auth-title">Restablecer contraseña</div>
+      <div class="auth-subtitle">Te enviaremos un enlace a tu correo</div>
+      <div class="auth-error" id="reset-error"></div>
+      <div class="auth-success" id="reset-success"></div>
+      <form class="auth-form" id="reset-form" onsubmit="return false">
+        <input class="auth-input" type="email" id="reset-email" placeholder="Correo electrónico" required autocomplete="email">
+        <button class="auth-btn" type="submit" id="reset-btn">Enviar enlace</button>
+      </form>
+      <div class="auth-links">
+        <a class="auth-link" onclick="showForm('login')">Volver al login</a>
+      </div>
+    </div>
+
+    <div class="auth-footer-text">Powered by IMA · Imagine Marketing Agency</div>
+  </div>
+</div>
+
+
+<!-- ════════ DASHBOARD (hidden until auth) ════════ -->
+<div id="dashboard-wrap" style="display:none">
+
+
+<!-- TOOLTIP -->
+<div class="chart-tooltip" id="tooltip"></div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-brand">
+    <div class="logo-mark">V</div>
+    <div>
+      <div class="header-title">Vileda México — TikTok</div>
+      <div class="header-subtitle">Performance Dashboard 2026</div>
+    </div>
+  </div>
+  <div class="header-meta">
+    <span><span class="dot"></span> Datos actualizados a Agosto 2026</span>
+    <span class="powered-by">by IMA</span>
+  
+    <span class="user-greeting" id="user-greeting"></span>
+    <button class="logout-btn" onclick="doLogout()">Cerrar sesión</button>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav-tabs" id="nav">
+  <button class="nav-tab active" data-tab="overview">Resumen</button>
+  <button class="nav-tab" data-tab="organic">Métricas</button>
+  <button class="nav-tab" data-tab="ads">Inversión Ads</button>
+  <button class="nav-tab" data-tab="social">Social Listening</button>
+  <button class="nav-tab" data-tab="audience">Audiencia</button>
+  <button class="nav-tab" data-tab="benchmark">Benchmark</button>
+</nav>
+
+<!-- MONTH FILTER -->
+<div class="filter-bar" id="filter-bar">
+  <span class="filter-label">Filtrar:</span>
+  <button class="filter-pill all-btn active" data-month="all">Todos</button>
+  <button class="filter-pill active" data-month="0">Ene</button>
+  <button class="filter-pill active" data-month="1">Feb</button>
+  <button class="filter-pill active" data-month="2">Mar</button>
+  <button class="filter-pill active" data-month="3">Abr</button>
+  <button class="filter-pill active" data-month="4">May</button>
+  <button class="filter-pill active" data-month="5">Jun</button>
+  <button class="filter-pill active" data-month="6">Jul</button>
+  <button class="filter-pill active" data-month="7">Ago</button>
+</div>
+
+<!-- ════════ OVERVIEW ════════ -->
+<section class="section active" id="sec-overview">
+  <p class="section-title">KPIs Acumulados Ene–Ago 2026</p>
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Visualizaciones</div>
+      <div class="kpi-value">23.98M</div>
+      <div class="kpi-sub">Promedio 3.0M / mes</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Alcance</div>
+      <div class="kpi-value">23.69M</div>
+      <div class="kpi-sub">Promedio 2.96M / mes</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Interacciones</div>
+      <div class="kpi-value">17,488</div>
+      <div class="kpi-sub">Likes + Shares + Comments</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Seguidores Netos</div>
+      <div class="kpi-value">+726</div>
+      <div class="kpi-sub">Crecimiento acumulado</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Inversión Ads</div>
+      <div class="kpi-value">$165.3K</div>
+      <div class="kpi-sub">MXN acumulado</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Content Score</div>
+      <div class="kpi-value" style="color:var(--green)">72</div>
+      <div class="kpi-sub">Sobre 100 · Saludable</div>
+    </div>
+  </div>
+
+  <!-- Trend chart -->
+  <div class="chart-card full">
+    <div class="chart-header">
+      <span class="chart-title">Visualizaciones mensuales</span>
+      <div class="chart-legend">
+        <span class="chart-legend-item"><span class="chart-legend-dot" style="background:var(--red)"></span>Visualizaciones</span>
+        <span class="chart-legend-item"><span class="chart-legend-dot" style="background:var(--blue)"></span>Alcance</span>
+      </div>
+    </div>
+    <svg id="chart-overview" viewBox="0 0 720 220" width="100%" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+
+  <!-- Content Score -->
+  <div class="chart-card full" style="margin-top:16px">
+    <div class="chart-header">
+      <span class="chart-title">Content Score — Salud de la cuenta</span>
+      <span class="badge badge-green">Saludable</span>
+    </div>
+    <div class="content-score-wrap">
+      <div class="score-ring">
+        <svg viewBox="0 0 120 120" width="120" height="120">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="var(--border-light)" stroke-width="8"/>
+          <circle cx="60" cy="60" r="52" fill="none" stroke="var(--green)" stroke-width="8"
+            stroke-dasharray="326.7" stroke-dashoffset="91.5" stroke-linecap="round"/>
+        </svg>
+        <div class="score-ring-value">72<span class="score-ring-label">/ 100</span></div>
+      </div>
+      <div class="score-breakdown">
+        <div class="score-factor">
+          <span class="score-factor-name">Engagement Rate</span>
+          <div class="score-factor-bar"><div class="score-factor-fill" style="width:65%;background:var(--green)"></div></div>
+          <span class="score-factor-val">65</span>
+        </div>
+        <div class="score-factor">
+          <span class="score-factor-name">Alcance</span>
+          <div class="score-factor-bar"><div class="score-factor-fill" style="width:78%;background:var(--blue)"></div></div>
+          <span class="score-factor-val">78</span>
+        </div>
+        <div class="score-factor">
+          <span class="score-factor-name">Retención video 50%+</span>
+          <div class="score-factor-bar"><div class="score-factor-fill" style="width:80%;background:var(--navy)"></div></div>
+          <span class="score-factor-val">80</span>
+        </div>
+        <div class="score-factor">
+          <span class="score-factor-name">Sentimiento</span>
+          <div class="score-factor-bar"><div class="score-factor-fill" style="width:68%;background:var(--green-soft)"></div></div>
+          <span class="score-factor-val">68</span>
+        </div>
+        <div class="score-factor">
+          <span class="score-factor-name">Conversión ads</span>
+          <div class="score-factor-bar"><div class="score-factor-fill" style="width:70%;background:var(--red)"></div></div>
+          <span class="score-factor-val">70</span>
+        </div>
+        <div class="score-factor">
+          <span class="score-factor-name">Frecuencia posting</span>
+          <div class="score-factor-bar"><div class="score-factor-fill" style="width:95%;background:#9966cc"></div></div>
+          <span class="score-factor-val">95</span>
+        </div>
+      </div>
+    </div>
+    <div class="score-month-grid" id="score-month-grid"></div>
+    <div class="insight-box" style="margin-top:16px" id="score-insight">
+      <strong>Lectura IMA:</strong> El Content Score de 72 refleja una cuenta en buena salud. El alcance orgánico se mantiene fuerte gracias al pico de Julio (5.5M views). La caída en clics de ads es <strong>intencional</strong> — la estrategia migró hacia campañas de conversión (Ventas) en lugar de Reconocimiento, priorizando compra sobre alcance. Recomendamos aumentar contenido orgánico tipo "edutainment" para equilibrar el ratio orgánico/paid.
+    </div>
+  </div>
+</section>
+
+<!-- ════════ ORGANIC ════════ -->
+<section class="section" id="sec-organic">
+  <p class="section-title">Métricas Mensuales</p>
+  <div class="chart-card full">
+    <div class="chart-header">
+      <span class="chart-title">Interacciones mensuales</span>
+      <div class="chart-legend">
+        <span class="chart-legend-item"><span class="chart-legend-dot" style="background:var(--red)"></span>Me gusta</span>
+        <span class="chart-legend-item"><span class="chart-legend-dot" style="background:var(--blue)"></span>Compartidos</span>
+        <span class="chart-legend-item"><span class="chart-legend-dot" style="background:var(--navy)"></span>Comentarios</span>
+      </div>
+    </div>
+    <svg id="chart-engagement" viewBox="0 0 720 220" width="100%" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+
+  <div class="chart-card full" style="margin-top:16px">
+    <div class="chart-header">
+      <span class="chart-title">Crecimiento de seguidores</span>
+    </div>
+    <svg id="chart-followers" viewBox="0 0 720 180" width="100%" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+
+  <div class="data-table-wrap" style="margin-top:16px">
+    <table class="data-table" id="table-organic">
+      <thead>
+        <tr>
+          <th>Mes</th>
+          <th class="num">Views</th>
+          <th class="num">Alcance</th>
+          <th class="num">Likes</th>
+          <th class="num">Shares</th>
+          <th class="num">Comments</th>
+          <th class="num">Seg. netos</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ════════ ADS ════════ -->
+<section class="section" id="sec-ads">
+  <p class="section-title">Rendimiento de Inversión Publicitaria</p>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Inversión Total</div>
+      <div class="kpi-value">$165.3K</div>
+      <div class="kpi-sub">MXN Ene–Ago 2026</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Impresiones Ads</div>
+      <div class="kpi-value">22.7M</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Clics Totales</div>
+      <div class="kpi-value">104.4K</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Tiempo medio</div>
+      <div class="kpi-value">4.1s</div>
+      <div class="kpi-sub">Promedio reproducción</div>
+    </div>
+  </div>
+
+  <div class="chart-row">
+    <div class="chart-card">
+      <div class="chart-header">
+        <span class="chart-title">Inversión mensual por tipo</span>
+      </div>
+      <svg id="chart-ads-spend" viewBox="0 0 340 220" width="100%" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="chart-legend" style="margin-top:10px;justify-content:center">
+        <span class="chart-legend-item"><span class="chart-legend-dot" style="background:var(--red)"></span>Reconocimiento</span>
+        <span class="chart-legend-item"><span class="chart-legend-dot" style="background:var(--blue)"></span>Visualizaciones</span>
+        <span class="chart-legend-item"><span class="chart-legend-dot" style="background:var(--green)"></span>Ventas</span>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header">
+        <span class="chart-title">Distribución del gasto</span>
+      </div>
+      <svg id="chart-ads-pie" viewBox="0 0 340 220" width="100%" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+  </div>
+
+  <div class="data-table-wrap" style="margin-top:16px">
+    <table class="data-table" id="table-ads">
+      <thead>
+        <tr>
+          <th>Mes</th>
+          <th>Tipo</th>
+          <th class="num">Inversión</th>
+          <th class="num">Impresiones</th>
+          <th class="num">Alcance</th>
+          <th class="num">Clics</th>
+          <th class="num">Anuncios</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="insight-box">
+    <strong>Nota estratégica:</strong> La reducción de clics a partir de Marzo refleja el giro estratégico hacia campañas de <strong>Ventas</strong> (conversión directa) sobre Reconocimiento (awareness). El CPM sube en Ventas pero el valor por clic es mayor al estar orientado a compra final. Julio tuvo el mayor spike de inversión ($29K) alineado con el pico de views orgánicas.
+  </div>
+</section>
+
+<!-- ════════ SOCIAL LISTENING ════════ -->
+<section class="section" id="sec-social">
+  <p class="section-title">Social Listening — Análisis de comentarios</p>
+
+  <div class="chart-card full">
+    <div class="chart-header">
+      <span class="chart-title">Evolución mensual por categoría</span>
+    </div>
+    <svg id="chart-sl-trend" viewBox="0 0 720 220" width="100%" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+
+  <div class="chart-row" style="margin-top:16px">
+    <div class="chart-card" id="sl-latest-bars">
+      <div class="chart-header">
+        <span class="chart-title">Agosto 2026</span>
+        <span class="badge badge-blue">7 comentarios</span>
+      </div>
+    </div>
+    <div class="chart-card" id="sl-total-bars">
+      <div class="chart-header">
+        <span class="chart-title">Acumulado 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight-box">
+    <strong>Alerta producto:</strong> Los comentarios sobre <strong>Defectos del producto</strong> subieron significativamente en Feb (13), Mar (11) y May (15). Este es un dato valioso para compartir con el equipo de producto de Vileda — los usuarios reportan fallas consistentes que impactan la percepción de marca. Recomendamos crear un protocolo de respuesta rápida y derivar estos insights al área de calidad.
+  </div>
+</section>
+
+<!-- ════════ AUDIENCE ════════ -->
+<section class="section" id="sec-audience">
+  <p class="section-title">Perfil de Audiencia — Datos más recientes</p>
+
+  <div class="chart-row">
+    <div class="chart-card" id="demo-gender-card">
+      <div class="chart-header">
+        <span class="chart-title">Género (Ago 2026)</span>
+      </div>
+      <svg id="chart-gender" viewBox="0 0 340 180" width="100%" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+    <div class="chart-card" id="demo-age-card">
+      <div class="chart-header">
+        <span class="chart-title">Edad (Ago 2026)</span>
+      </div>
+      <div class="demo-bars" id="age-bars"></div>
+    </div>
+  </div>
+
+  <div class="chart-card full" style="margin-top:16px" id="demo-city-card">
+    <div class="chart-header">
+      <span class="chart-title">Top ciudades</span>
+    </div>
+    <div class="demo-bars" id="city-bars"></div>
+  </div>
+
+  <div class="insight-box">
+    <strong>Perfil clave:</strong> La audiencia de Vileda es <strong>79.3% mujeres</strong>, predominantemente 25–34 años (35.1%) y 45–54 (20.1%). CDMX lidera pero su share bajó significativamente — la audiencia se diversifica hacia ciudades como Playa del Carmen, Dolores Hidalgo y Guadalajara. Esto sugiere penetración orgánica fuera de la capital, alineado con la estrategia de TikTok Shop.
+  </div>
+</section>
+
+<!-- ════════ BENCHMARK ════════ -->
+<section class="section" id="sec-benchmark">
+  <p class="section-title">Benchmark Competitivo — Datos disponibles Dic 2025–Mar 2026</p>
+
+  <div class="benchmark-grid" id="benchmark-cards"></div>
+
+  <div class="chart-card full" style="margin-top:16px">
+    <div class="chart-header">
+      <span class="chart-title">Comparativa por métrica (último mes disponible: Mar 2026)</span>
+    </div>
+    <svg id="chart-benchmark" viewBox="0 0 720 240" width="100%" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+
+  <div class="insight-box">
+    <strong>Competencia:</strong> Vileda mantiene la frecuencia de posting más alta después de Scotch-Brite, pero <strong>Scrub Daddy</strong> lidera en engagement y views gracias a su estrategia de contenido viral. Reynera ha bajado su actividad. El módulo de benchmark está preparado para recibir datos actualizados — cuando tu equipo los tenga, solo hay que alimentar la hoja de Google Sheets.
+  </div>
+</section>
+
+<footer class="footer">
+  <span>Dashboard generado por IMA · Imagine Marketing Agency</span>
+  <span>Fuente: TikTok Analytics + Metricool</span>
+</footer>
+
+
+</div>
+
+<!-- Firebase Auth SDK -->
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+// ══════════════════════════════════════════
+// ⚙️  FIREBASE CONFIG — REPLACE WITH YOUR VALUES
+// ══════════════════════════════════════════
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.firebasestorage.app",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+// ⚙️  GOOGLE APPS SCRIPT WEB APP URL — REPLACE AFTER DEPLOYING
+const USERS_WEBHOOK_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL";
+// ══════════════════════════════════════════
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+// ── AUTH UI LOGIC ──
+function showForm(name) {
+  ['login','signup','reset'].forEach(f => {
+    document.getElementById('form-' + f).style.display = f === name ? 'block' : 'none';
+  });
+  // Clear errors
+  document.querySelectorAll('.auth-error, .auth-success').forEach(el => el.classList.remove('visible'));
+}
+
+function showError(formName, msg) {
+  const el = document.getElementById(formName + '-error');
+  el.textContent = msg;
+  el.classList.add('visible');
+}
+
+function setLoading(btn, loading) {
+  if (loading) {
+    btn.disabled = true;
+    btn.dataset.origText = btn.textContent;
+    btn.innerHTML = '<span class="auth-spinner"></span>Cargando...';
+  } else {
+    btn.disabled = false;
+    btn.textContent = btn.dataset.origText || btn.textContent;
+  }
+}
+
+// Log user to Google Sheets via Apps Script webhook
+function logUserToSheet(email, name, action) {
+  if (!USERS_WEBHOOK_URL || USERS_WEBHOOK_URL.startsWith('YOUR_')) return;
+  try {
+    fetch(USERS_WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ email, name, action, timestamp: new Date().toISOString() })
+    }).catch(() => {}); // Fire and forget
+  } catch(e) {}
+}
+
+// LOGIN
+document.getElementById('login-form').addEventListener('submit', async () => {
+  const btn = document.getElementById('login-btn');
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  document.querySelectorAll('.auth-error').forEach(el => el.classList.remove('visible'));
+  setLoading(btn, true);
+  try {
+    await auth.signInWithEmailAndPassword(email, password);
+    logUserToSheet(email, '', 'login');
+  } catch (err) {
+    const msgs = {
+      'auth/user-not-found': 'No existe una cuenta con este correo',
+      'auth/wrong-password': 'Contraseña incorrecta',
+      'auth/invalid-email': 'Correo no válido',
+      'auth/too-many-requests': 'Demasiados intentos. Espera un momento',
+      'auth/invalid-credential': 'Credenciales incorrectas'
+    };
+    showError('login', msgs[err.code] || 'Error: ' + err.message);
+    setLoading(btn, false);
+  }
+});
+
+// SIGNUP
+document.getElementById('signup-form').addEventListener('submit', async () => {
+  const btn = document.getElementById('signup-btn');
+  const name = document.getElementById('signup-name').value.trim();
+  const email = document.getElementById('signup-email').value.trim();
+  const password = document.getElementById('signup-password').value;
+  document.querySelectorAll('.auth-error').forEach(el => el.classList.remove('visible'));
+  setLoading(btn, true);
+  try {
+    const cred = await auth.createUserWithEmailAndPassword(email, password);
+    await cred.user.updateProfile({ displayName: name });
+    logUserToSheet(email, name, 'signup');
+  } catch (err) {
+    const msgs = {
+      'auth/email-already-in-use': 'Ya existe una cuenta con este correo',
+      'auth/weak-password': 'La contraseña debe tener al menos 6 caracteres',
+      'auth/invalid-email': 'Correo no válido'
+    };
+    showError('signup', msgs[err.code] || 'Error: ' + err.message);
+    setLoading(btn, false);
+  }
+});
+
+// RESET PASSWORD
+document.getElementById('reset-form').addEventListener('submit', async () => {
+  const btn = document.getElementById('reset-btn');
+  const email = document.getElementById('reset-email').value.trim();
+  document.querySelectorAll('.auth-error, .auth-success').forEach(el => el.classList.remove('visible'));
+  setLoading(btn, true);
+  try {
+    await auth.sendPasswordResetEmail(email);
+    const el = document.getElementById('reset-success');
+    el.textContent = 'Se envió el enlace a ' + email;
+    el.classList.add('visible');
+    setLoading(btn, false);
+  } catch (err) {
+    showError('reset', 'No se pudo enviar el enlace. Verifica el correo.');
+    setLoading(btn, false);
+  }
+});
+
+// AUTH STATE — gate the dashboard
+auth.onAuthStateChanged(user => {
+  const overlay = document.getElementById('auth-overlay');
+  const dashboard = document.getElementById('dashboard-wrap');
+  const greeting = document.getElementById('user-greeting');
+  if (user) {
+    overlay.classList.add('hidden');
+    dashboard.style.display = 'block';
+    if (greeting) greeting.textContent = user.displayName || user.email;
+    // Trigger dashboard render once visible
+    if (typeof renderAll === 'function') setTimeout(renderAll, 50);
+  } else {
+    overlay.classList.remove('hidden');
+    dashboard.style.display = 'none';
+    showForm('login');
+  }
+});
+
+// LOGOUT
+function doLogout() {
+  auth.signOut();
+}
+</script>
+
+
+<!-- Dashboard Logic -->
+<script>
+// ── DATA_START ──
+const MONTHS = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago'];
+const monthlyData = {
+  views: [3260352, 3137280, 2815093, 1661814, 2663544, 2548487, 5547702, 2341823],
+  reach: [3220437, 3093342, 2772915, 1629058, 2619267, 2507888, 5520627, 2323492],
+  likes: [3454, 2171, 1938, 1516, 1235, 1250, 2236, 928],
+  shares: [554, 405, 315, 273, 196, 172, 237, 98],
+  comments: [142, 156, 37, 34, 61, 28, 42, 10],
+  followers: [323, 137, 53, 35, 19, 26, 103, 30]
+};
+
+const slData = {
+  months: ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago'],
+  categories: {
+    'Comentarios positivos': [19,48,10,15,15,12,5,2],
+    'Defectos del producto': [0,13,11,7,15,6,3,0],
+    'Refacciones/Repuestos': [5,6,0,1,3,4,2,2],
+    'Off-topic': [5,13,5,5,3,3,2,0],
+    'Disponibilidad': [1,2,2,3,0,3,3,1],
+    'Precio': [2,0,8,1,1,0,1,1],
+    'Garantía/Servicio': [0,4,0,1,2,1,2,1]
+  }
+};
+
+const adsData = [
+  {month:'Ene',mi:0,type:'Reconocimiento',cost:11897,imp:2521444,reach:2055753,clicks:3526,count:4},
+  {month:'Ene',mi:0,type:'Visualizaciones',cost:5130,imp:328685,reach:115662,clicks:718,count:4},
+  {month:'Ene',mi:0,type:'Ventas',cost:3568,imp:81233,reach:27582,clicks:8423,count:4},
+  {month:'Feb',mi:1,type:'Reconocimiento',cost:11553,imp:2494744,reach:1790300,clicks:3618,count:12},
+  {month:'Feb',mi:1,type:'Visualizaciones',cost:5184,imp:335037,reach:156186,clicks:432,count:4},
+  {month:'Feb',mi:1,type:'Ventas',cost:2953,imp:95966,reach:28255,clicks:5651,count:3},
+  {month:'Mar',mi:2,type:'Reconocimiento',cost:12588,imp:2686336,reach:2069256,clicks:3042,count:8},
+  {month:'Mar',mi:2,type:'Visualizaciones',cost:9747,imp:550957,reach:144560,clicks:861,count:7},
+  {month:'Mar',mi:2,type:'Ventas',cost:1654,imp:28177,reach:10212,clicks:2880,count:3},
+  {month:'Abr',mi:3,type:'Reconocimiento',cost:5419,imp:1106463,reach:894079,clicks:1132,count:3},
+  {month:'Abr',mi:3,type:'Visualizaciones',cost:6842,imp:314797,reach:87177,clicks:501,count:3},
+  {month:'Abr',mi:3,type:'Ventas',cost:4221,imp:122305,reach:39293,clicks:6030,count:4},
+  {month:'May',mi:4,type:'Reconocimiento',cost:12634,imp:2283218,reach:1608120,clicks:2205,count:5},
+  {month:'May',mi:4,type:'Visualizaciones',cost:2811,imp:130921,reach:54973,clicks:193,count:3},
+  {month:'May',mi:4,type:'Ventas',cost:3465,imp:63928,reach:20906,clicks:3351,count:4},
+  {month:'Jun',mi:5,type:'Reconocimiento',cost:12298,imp:2453976,reach:1852291,clicks:2426,count:9},
+  {month:'Jun',mi:5,type:'Visualizaciones',cost:2044,imp:76948,reach:33762,clicks:97,count:3},
+  {month:'Jun',mi:5,type:'Ventas',cost:4734,imp:92238,reach:24745,clicks:3507,count:2},
+  {month:'Jul',mi:6,type:'Reconocimiento',cost:18842,imp:3951000,reach:3845956,clicks:6878,count:4},
+  {month:'Jul',mi:6,type:'Visualizaciones',cost:5797,imp:65304,reach:64907,clicks:23,count:2},
+  {month:'Jul',mi:6,type:'Ventas',cost:4348,imp:10714,reach:8302,clicks:499,count:1},
+  {month:'Ago',mi:7,type:'Reconocimiento',cost:9395,imp:2348573,reach:1680607,clicks:2546,count:3},
+  {month:'Ago',mi:7,type:'Visualizaciones',cost:4803,imp:284544,reach:89361,clicks:472,count:3},
+  {month:'Ago',mi:7,type:'Ventas',cost:3335,imp:27635,reach:7989,clicks:5463,count:4}
+];
+
+const metricool = {
+  months: ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago'],
+  inversion: [20595,19690,23989,16481,18909,19076,28987,17534],
+  impressions: [2931362,3165007,3265470,1543565,2478067,2623162,4027018,2660752],
+  clicks: [18726,14417,12458,10610,9184,9667,16738,12563]
+};
+
+const benchmarkData = [
+  {brand:'Vileda',engagement:10,views:45,likes:10,comments:15,posting:20,score:35,color:'var(--red)'},
+  {brand:'Reynera',engagement:10,views:30,likes:10,comments:10,posting:15,score:25,color:'var(--navy)'},
+  {brand:'Scrub Daddy',engagement:15,views:77,likes:25,comments:15,posting:33,score:12.5,color:'var(--green)'},
+  {brand:'Scotch-Brite',engagement:10,views:15,likes:10,comments:10,posting:12,score:12.5,color:'var(--blue)'}
+];
+
+const demographics = {
+  gender: [{name:'Mujer',pct:79.3},{name:'Hombre',pct:20.7}],
+  age: [{name:'18–24',pct:9.7},{name:'25–34',pct:35.1},{name:'35–44',pct:14.2},{name:'45–54',pct:20.1},{name:'55+',pct:20.9}],
+  cities: [{name:'CDMX',pct:6.5},{name:'Playa del Carmen',pct:6.0},{name:'Dolores Hidalgo',pct:5.7},{name:'Guadalajara',pct:5.4},{name:'Tijuana',pct:2.8},{name:'Saltillo',pct:2.2},{name:'San Luis Potosí',pct:2.2},{name:'Mérida',pct:2.1}]
+};
+
+const videoRetention = {
+  v25: [92887, 73912, 75972, 48942, 36243, 34223, 56803, 30657],
+  v50: [54240, 42834, 38599, 28579, 19687, 17964, 24192, 17064],
+  v75: [38123, 30151, 26560, 20112, 13511, 12205, 14848, 12771],
+  v100:[27465, 20413, 15927, 14249,  8816,  8164,  9156,  8868]
+};
+
+const postingDays = [31, 28, 31, 30, 31, 30, 31, 31];
+const daysInMonth = [31, 29, 31, 30, 31, 30, 31, 31];
+// ── DATA_END ──
+
+// ── FILTER STATE ──
+let activeMonths = new Set([0,1,2,3,4,5,6,7]);
+
+function getFilteredIndices() { return [...activeMonths].sort((a,b)=>a-b); }
+function filterArr(arr) { return getFilteredIndices().map(i => arr[i]); }
+function filterLabels() { return getFilteredIndices().map(i => MONTHS[i]); }
+function sumFiltered(arr) { return getFilteredIndices().reduce((s,i) => s + arr[i], 0); }
+
+// ── HELPERS ──
+function fmt(n) {
+  if (n >= 1e6) return (n/1e6).toFixed(1)+'M';
+  if (n >= 1e3) return (n/1e3).toFixed(1)+'K';
+  return n.toLocaleString('es-MX');
+}
+function fmtMoney(n) { return '$'+fmt(n); }
+function getCS(prop) { return getComputedStyle(document.documentElement).getPropertyValue(prop).trim(); }
+
+function svgEl(tag, attrs) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k,v] of Object.entries(attrs||{})) el.setAttribute(k,v);
+  return el;
+}
+
+// ── TOOLTIP ──
+const tooltip = document.getElementById('tooltip');
+function showTooltip(evt, html) {
+  tooltip.innerHTML = html;
+  tooltip.classList.add('visible');
+  const r = tooltip.getBoundingClientRect();
+  let x = evt.clientX + 14;
+  let y = evt.clientY - r.height - 8;
+  if (x + r.width > window.innerWidth - 12) x = evt.clientX - r.width - 14;
+  if (y < 8) y = evt.clientY + 18;
+  tooltip.style.left = x + 'px';
+  tooltip.style.top = y + 'px';
+}
+function hideTooltip() { tooltip.classList.remove('visible'); }
+
+// Helper: attach hover events to SVG elements
+function addHover(el, htmlFn) {
+  el.setAttribute('pointer-events', 'all');
+  el.style.cursor = 'default';
+  el.addEventListener('mouseenter', e => showTooltip(e, htmlFn()));
+  el.addEventListener('mousemove', e => showTooltip(e, htmlFn()));
+  el.addEventListener('mouseleave', hideTooltip);
+}
+
+// ── CONTENT SCORE CALCULATION PER MONTH ──
+function calcMonthlyScores() {
+  return MONTHS.map((m, i) => {
+    const views = monthlyData.views[i];
+    const interactions = monthlyData.likes[i] + monthlyData.shares[i] + monthlyData.comments[i];
+    const reach = monthlyData.reach[i];
+
+    // Engagement rate score (0-100): interaction rate per 1M views
+    const engRate = views > 0 ? (interactions / views) * 1e6 : 0;
+    const engScore = Math.min(100, Math.round(engRate / 15));
+
+    // Reach score (0-100): 3M alcance = 100
+    const reachScore = Math.min(100, Math.round((reach / 3000000) * 100));
+
+    // Sentiment score: positive vs negative from social listening
+    const slCats = Object.keys(slData.categories);
+    const totalSL = slCats.reduce((s, c) => s + slData.categories[c][i], 0);
+    const positiveSL = slData.categories['Comentarios positivos'][i];
+    const negativeSL = slData.categories['Defectos del producto'][i];
+    const sentimentScore = totalSL > 0 ? Math.min(100, Math.round(((positiveSL - negativeSL * 0.5) / totalSL) * 100 + 40)) : 50;
+
+    // Conversion score: ads clicks weighted by cost efficiency
+    const monthAds = adsData.filter(d => d.mi === i);
+    const totalClicks = monthAds.reduce((s, d) => s + d.clicks, 0);
+    const totalCost = monthAds.reduce((s, d) => s + d.cost, 0);
+    const cpc = totalCost > 0 ? totalCost / totalClicks : 99;
+    const convScore = Math.min(100, Math.round(Math.max(0, 100 - cpc * 3)));
+
+    // Video retention score (0-100): % of V25 viewers who reached V50
+    // Normalization: high-impression months (>3M ads imp) naturally dilute retention
+    // Apply a volume boost: every 1M impressions above 3M adds +5 to retention score
+    const retPct = videoRetention.v25[i] > 0 ? (videoRetention.v50[i] / videoRetention.v25[i]) * 100 : 0;
+    const monthAdsImp = monthAds.reduce((s, d) => s + d.imp, 0);
+    const volumeBoost = monthAdsImp > 3000000 ? Math.round((monthAdsImp - 3000000) / 1000000) * 5 : 0;
+    const retentionScore = Math.min(100, Math.max(0, Math.round((retPct - 35) * (100/25)) + volumeBoost));
+
+    // Posting frequency score (0-100): active days / days in month
+    const freqScore = Math.min(100, Math.round((postingDays[i] / daysInMonth[i]) * 100));
+
+    // Equal weighted average — all 20% (6 factors → ~16.7% each)
+    const score = Math.round(
+      (engScore + reachScore + retentionScore + sentimentScore + convScore + freqScore) / 6
+    );
+
+    return { score, engScore, reachScore, sentimentScore, convScore, retentionScore, retPct, freqScore };
+  });
+}
+const monthlyScores = calcMonthlyScores();
+
+function scoreClass(s) {
+  if (s >= 75) return 'score-excellent';
+  if (s >= 55) return 'score-good';
+  if (s >= 35) return 'score-fair';
+  return 'score-low';
+}
+function scoreLabel(s) {
+  if (s >= 75) return 'Excelente';
+  if (s >= 55) return 'Saludable';
+  if (s >= 35) return 'Regular';
+  return 'Bajo';
+}
+
+// ── LINE CHART ──
+function drawLineChart(svgId, datasets, labels, options={}) {
+  const svg = document.getElementById(svgId);
+  if (!svg) return;
+  svg.innerHTML = '';
+  if (labels.length === 0) return;
+  const W = parseInt(svg.getAttribute('viewBox').split(' ')[2]);
+  const H = parseInt(svg.getAttribute('viewBox').split(' ')[3]);
+  const pad = {t:20, r:20, b:30, l:55};
+  const cW = W - pad.l - pad.r;
+  const cH = H - pad.t - pad.b;
+
+  let allVals = datasets.flatMap(d=>d.values);
+  let maxV = Math.max(...allVals);
+  let minV = options.minZero ? 0 : Math.min(...allVals);
+  if (minV === maxV) { maxV = minV + 1; }
+  const range = maxV - minV;
+
+  const gridCount = 4;
+  for (let i = 0; i <= gridCount; i++) {
+    const y = pad.t + (cH / gridCount) * i;
+    const val = maxV - (range / gridCount) * i;
+    svg.appendChild(svgEl('line', {x1:pad.l, y1:y, x2:W-pad.r, y2:y, class:'grid-line'}));
+    svg.appendChild(svgEl('text', {x:pad.l-8, y:y+4, 'text-anchor':'end', class:'axis-label'}));
+    svg.lastChild.textContent = fmt(Math.round(val));
+  }
+
+  // Vertical hover columns for multi-series tooltip
+  const step = labels.length > 1 ? cW / (labels.length - 1) : cW / 2;
+  labels.forEach((lbl, i) => {
+    const x = pad.l + step * i;
+    svg.appendChild(svgEl('text', {x, y:H-6, 'text-anchor':'middle', class:'axis-label'}));
+    svg.lastChild.textContent = lbl;
+  });
+
+  // Draw lines and areas first
+  datasets.forEach(ds => {
+    const points = ds.values.map((v, i) => {
+      const x = pad.l + step * i;
+      const y = pad.t + cH - ((v - minV) / range) * cH;
+      return `${x},${y}`;
+    });
+    if (ds.area) {
+      const areaPath = `M${points[0]} ${points.slice(1).map(p=>'L'+p).join(' ')} L${pad.l+step*(ds.values.length-1)},${pad.t+cH} L${pad.l},${pad.t+cH} Z`;
+      svg.appendChild(svgEl('path', {d:areaPath, fill:ds.color, opacity:'0.08'}));
+    }
+    const pathD = `M${points.join(' L')}`;
+    svg.appendChild(svgEl('path', {d:pathD, class:'chart-line', stroke:ds.color}));
+  });
+
+  // Draw dots + invisible wider hit areas with tooltips
+  const fmtFn = options.fmtFn || fmt;
+  labels.forEach((lbl, i) => {
+    const x = pad.l + step * i;
+    // Draw visible dots
+    datasets.forEach(ds => {
+      const v = ds.values[i];
+      const y = pad.t + cH - ((v - minV) / range) * cH;
+      svg.appendChild(svgEl('circle', {cx:x, cy:y, r:3.5, fill:ds.color, stroke:'var(--bg-card)', 'stroke-width':2}));
+    });
+    // Invisible wide hit column for tooltip
+    const hitRect = svgEl('rect', {x: x - step/2, y: pad.t, width: step, height: cH, fill:'transparent'});
+    const label = lbl;
+    const dsRef = datasets;
+    const idx = i;
+    addHover(hitRect, () => {
+      let html = `<div class="tt-label">${label}</div>`;
+      dsRef.forEach(ds => {
+        html += `<div class="tt-row"><span class="tt-dot" style="background:${ds.color}"></span>${ds.name||''} <span class="tt-value">${fmtFn(ds.values[idx])}</span></div>`;
+      });
+      return html;
+    });
+    svg.appendChild(hitRect);
+  });
+}
+
+// ── BAR CHART (stacked) ──
+function drawStackedBars(svgId, months, seriesMap, colors) {
+  const svg = document.getElementById(svgId);
+  if (!svg) return;
+  svg.innerHTML = '';
+  if (months.length === 0) return;
+  const W = parseInt(svg.getAttribute('viewBox').split(' ')[2]);
+  const H = parseInt(svg.getAttribute('viewBox').split(' ')[3]);
+  const pad = {t:15, r:15, b:30, l:50};
+  const cW = W - pad.l - pad.r;
+  const cH = H - pad.t - pad.b;
+
+  const keys = Object.keys(seriesMap);
+  const totals = months.map((_, i) => keys.reduce((s, k) => s + (seriesMap[k][i]||0), 0));
+  const maxV = Math.max(...totals, 1);
+
+  for (let i = 0; i <= 3; i++) {
+    const y = pad.t + (cH / 3) * i;
+    const val = maxV - (maxV / 3) * i;
+    svg.appendChild(svgEl('line', {x1:pad.l, y1:y, x2:W-pad.r, y2:y, class:'grid-line'}));
+    svg.appendChild(svgEl('text', {x:pad.l-6, y:y+4, 'text-anchor':'end', class:'axis-label'}));
+    svg.lastChild.textContent = fmtMoney(Math.round(val));
+  }
+
+  const barW = cW / months.length * 0.6;
+  const gap = cW / months.length;
+  months.forEach((m, mi) => {
+    const x = pad.l + gap * mi + (gap - barW) / 2;
+    let cumH = 0;
+    keys.forEach((k, ki) => {
+      const val = seriesMap[k][mi] || 0;
+      const h = (val / maxV) * cH;
+      const y = pad.t + cH - cumH - h;
+      svg.appendChild(svgEl('rect', {x, y, width:barW, height:Math.max(h,0.5), fill:colors[ki], rx:2}));
+      cumH += h;
+    });
+    // Invisible hit area for full bar tooltip
+    const hitRect = svgEl('rect', {x: x-2, y: pad.t, width: barW+4, height: cH, fill:'transparent'});
+    const label = m;
+    addHover(hitRect, () => {
+      let html = `<div class="tt-label">${label}</div>`;
+      keys.forEach((k, ki) => {
+        const val = seriesMap[k][mi] || 0;
+        html += `<div class="tt-row"><span class="tt-dot" style="background:${colors[ki]}"></span>${k} <span class="tt-value">${fmtMoney(val)}</span></div>`;
+      });
+      html += `<div class="tt-row" style="border-top:1px solid var(--border-light);padding-top:3px;margin-top:3px"><strong>Total</strong> <span class="tt-value">${fmtMoney(totals[mi])}</span></div>`;
+      return html;
+    });
+    svg.appendChild(hitRect);
+
+    svg.appendChild(svgEl('text', {x:x+barW/2, y:H-8, 'text-anchor':'middle', class:'axis-label'}));
+    svg.lastChild.textContent = m;
+  });
+}
+
+// ── DONUT CHART ──
+function drawDonut(svgId, segments) {
+  const svg = document.getElementById(svgId);
+  if (!svg) return;
+  svg.innerHTML = '';
+  const cx = 170, cy = 100, r = 70, r2 = 45;
+  let angle = -Math.PI/2;
+  const total = segments.reduce((s,d) => s+d.value, 0);
+  if (total === 0) return;
+
+  segments.forEach(seg => {
+    const a = (seg.value / total) * Math.PI * 2;
+    const x1 = cx + r * Math.cos(angle);
+    const y1 = cy + r * Math.sin(angle);
+    const x2 = cx + r * Math.cos(angle + a);
+    const y2 = cy + r * Math.sin(angle + a);
+    const x3 = cx + r2 * Math.cos(angle + a);
+    const y3 = cy + r2 * Math.sin(angle + a);
+    const x4 = cx + r2 * Math.cos(angle);
+    const y4 = cy + r2 * Math.sin(angle);
+    const lg = a > Math.PI ? 1 : 0;
+    const d = `M${x1},${y1} A${r},${r} 0 ${lg} 1 ${x2},${y2} L${x3},${y3} A${r2},${r2} 0 ${lg} 0 ${x4},${y4} Z`;
+    const path = svgEl('path', {d, fill:seg.color});
+    const pct = Math.round(seg.value/total*100);
+    addHover(path, () => `<div class="tt-label">${seg.label}</div><div class="tt-row"><span class="tt-dot" style="background:${seg.color}"></span><span class="tt-value">${fmtMoney(seg.value)}</span> · ${pct}%</div>`);
+    svg.appendChild(path);
+    const mid = angle + a/2;
+    const lx = cx + (r+18) * Math.cos(mid);
+    const ly = cy + (r+18) * Math.sin(mid);
+    svg.appendChild(svgEl('text', {x:lx, y:ly+4, 'text-anchor': Math.cos(mid) < 0 ? 'end' : 'start', class:'data-label', 'font-size':'9'}));
+    svg.lastChild.textContent = `${seg.label} ${pct}%`;
+    angle += a;
+  });
+}
+
+// ── HORIZONTAL BAR (Gender) ──
+function drawGenderChart(svgId, data) {
+  const svg = document.getElementById(svgId);
+  if (!svg) return;
+  svg.innerHTML = '';
+  const colors = ['var(--red)', 'var(--navy)'];
+  const barH = 36;
+  const startY = 40;
+  data.forEach((d, i) => {
+    const y = startY + i * (barH + 20);
+    const w = (d.pct / 100) * 260;
+    svg.appendChild(svgEl('rect', {x:40, y, width:w, height:barH, fill:colors[i], rx:4, opacity:0.85}));
+    svg.appendChild(svgEl('text', {x:40, y:y-8, class:'data-label', 'font-size':'11'}));
+    svg.lastChild.textContent = d.name;
+    svg.appendChild(svgEl('text', {x:40+w+8, y:y+barH/2+5, class:'data-label', 'font-size':'14', 'font-weight':'700'}));
+    svg.lastChild.textContent = d.pct + '%';
+    svg.lastChild.style.fill = 'var(--text)';
+  });
+}
+
+// ── RENDER ALL (filter-aware) ──
+function renderAll() {
+  const fi = getFilteredIndices();
+  const fLabels = filterLabels();
+  const n = fi.length;
+  const allSelected = n === 8;
+
+  // ── Update period label ──
+  const periodText = allSelected ? 'Ene–Ago 2026' : fLabels.join(', ') + ' 2026';
+  document.querySelector('#sec-overview .section-title').textContent = `KPIs Acumulados ${periodText}`;
+
+  // ── Overview KPIs ──
+  const tViews = sumFiltered(monthlyData.views);
+  const tReach = sumFiltered(monthlyData.reach);
+  const tLikes = sumFiltered(monthlyData.likes);
+  const tShares = sumFiltered(monthlyData.shares);
+  const tComments = sumFiltered(monthlyData.comments);
+  const tInteractions = tLikes + tShares + tComments;
+  const tFollowers = sumFiltered(monthlyData.followers);
+  const tInversion = sumFiltered(metricool.inversion);
+
+  const kpis = document.querySelectorAll('#sec-overview .kpi-card');
+  kpis[0].querySelector('.kpi-value').textContent = fmt(tViews);
+  kpis[0].querySelector('.kpi-sub').textContent = n > 0 ? `Promedio ${fmt(Math.round(tViews/n))} / mes` : '—';
+  kpis[1].querySelector('.kpi-value').textContent = fmt(tReach);
+  kpis[1].querySelector('.kpi-sub').textContent = n > 0 ? `Promedio ${fmt(Math.round(tReach/n))} / mes` : '—';
+  kpis[2].querySelector('.kpi-value').textContent = tInteractions.toLocaleString('es-MX');
+  kpis[3].querySelector('.kpi-value').textContent = `+${tFollowers.toLocaleString('es-MX')}`;
+  kpis[4].querySelector('.kpi-value').textContent = fmtMoney(tInversion);
+
+  // ── Content Score (dynamic) ──
+  const filteredScores = fi.map(i => monthlyScores[i]);
+  const avgScore = n > 0 ? Math.round(filteredScores.reduce((s,d) => s + d.score, 0) / n) : 0;
+  const avgEng = n > 0 ? Math.round(filteredScores.reduce((s,d) => s + d.engScore, 0) / n) : 0;
+  const avgReach = n > 0 ? Math.round(filteredScores.reduce((s,d) => s + d.reachScore, 0) / n) : 0;
+  const avgSent = n > 0 ? Math.round(filteredScores.reduce((s,d) => s + d.sentimentScore, 0) / n) : 0;
+  const avgConv = n > 0 ? Math.round(filteredScores.reduce((s,d) => s + d.convScore, 0) / n) : 0;
+  const avgRet = n > 0 ? Math.round(filteredScores.reduce((s,d) => s + d.retentionScore, 0) / n) : 0;
+  const avgFreq = n > 0 ? Math.round(filteredScores.reduce((s,d) => s + d.freqScore, 0) / n) : 0;
+
+  // Update KPI card
+  kpis[5].querySelector('.kpi-value').textContent = avgScore;
+  kpis[5].querySelector('.kpi-value').style.color = avgScore >= 55 ? 'var(--green)' : avgScore >= 35 ? '#e8a020' : 'var(--red-soft)';
+  kpis[5].querySelector('.kpi-sub').textContent = `Sobre 100 · ${scoreLabel(avgScore)}`;
+
+  // Update score ring
+  const circumference = 2 * Math.PI * 52; // 326.7
+  const offset = circumference - (avgScore / 100) * circumference;
+  const ringCircle = document.querySelector('.score-ring circle:last-child');
+  ringCircle.setAttribute('stroke-dashoffset', offset.toFixed(1));
+  const ringColor = avgScore >= 55 ? 'var(--green)' : avgScore >= 35 ? '#e8a020' : 'var(--red-soft)';
+  ringCircle.setAttribute('stroke', ringColor);
+  document.querySelector('.score-ring-value').innerHTML = `${avgScore}<span class="score-ring-label">/ 100</span>`;
+  const scoreBadge = document.querySelector('#sec-overview .badge-green, #sec-overview .badge');
+  if (scoreBadge) { scoreBadge.textContent = scoreLabel(avgScore); }
+
+  // Update factor bars
+  const factors = document.querySelectorAll('.score-factor');
+  const factorVals = [avgEng, avgReach, avgRet, avgSent, avgConv, avgFreq];
+  const factorColors = ['var(--green)', 'var(--blue)', 'var(--navy)', 'var(--green-soft)', 'var(--red)', '#9966cc'];
+  const factorNames = ['Engagement Rate', 'Alcance', 'Retención video 50%+', 'Sentimiento', 'Conversión ads', 'Frecuencia posting'];
+  // Rebuild factors dynamically to support 6
+  const breakdownEl = document.querySelector('.score-breakdown');
+  breakdownEl.innerHTML = '';
+  factorNames.forEach((name, i) => {
+    const div = document.createElement('div');
+    div.className = 'score-factor';
+    div.innerHTML = `<span class="score-factor-name">${name}</span>
+      <div class="score-factor-bar"><div class="score-factor-fill" style="width:${factorVals[i]}%;background:${factorColors[i]}"></div></div>
+      <span class="score-factor-val">${factorVals[i]}</span>`;
+    breakdownEl.appendChild(div);
+  });
+
+  // Score per month grid
+  const smGrid = document.getElementById('score-month-grid');
+  smGrid.innerHTML = '';
+  if (n > 1) {
+    fi.forEach(i => {
+      const s = monthlyScores[i].score;
+      const pill = document.createElement('div');
+      pill.className = 'score-month-pill';
+      pill.innerHTML = `<div class="smp-month">${MONTHS[i]}</div><div class="smp-val ${scoreClass(s)}">${s}</div>`;
+      smGrid.appendChild(pill);
+    });
+  }
+
+  // Update insight text
+  const insightEl = document.getElementById('score-insight');
+  if (insightEl) {
+    const bestIdx = fi.reduce((best, i) => monthlyScores[i].score > monthlyScores[best].score ? i : best, fi[0]);
+    const worstIdx = fi.reduce((worst, i) => monthlyScores[i].score < monthlyScores[worst].score ? i : worst, fi[0]);
+    insightEl.innerHTML = `<strong>Lectura IMA:</strong> El Content Score promedio de <strong>${avgScore}</strong> (${scoreLabel(avgScore)}) refleja ${avgScore >= 55 ? 'una cuenta en buena salud' : 'áreas de mejora'}. ${n > 1 ? `Mejor mes: <strong>${MONTHS[bestIdx]}</strong> (${monthlyScores[bestIdx].score}), menor: <strong>${MONTHS[worstIdx]}</strong> (${monthlyScores[worstIdx].score}).` : ''} La caída en clics de ads es <strong>intencional</strong> — la estrategia migró hacia campañas de conversión (Ventas) priorizando compra sobre alcance.`;
+  }
+
+  // ── Overview chart ──
+  drawLineChart('chart-overview', [
+    {values: filterArr(monthlyData.views), color: getCS('--red'), area: true, name: 'Views'},
+    {values: filterArr(monthlyData.reach), color: getCS('--blue'), area: false, name: 'Alcance'}
+  ], fLabels, {minZero: true});
+
+  // ── Engagement chart ──
+  drawLineChart('chart-engagement', [
+    {values: filterArr(monthlyData.likes), color: getCS('--red'), area: true, name: 'Likes'},
+    {values: filterArr(monthlyData.shares), color: getCS('--blue'), area: false, name: 'Shares'},
+    {values: filterArr(monthlyData.comments), color: getCS('--navy'), area: false, name: 'Comments'}
+  ], fLabels, {minZero: true});
+
+  // ── Followers chart ──
+  drawLineChart('chart-followers', [
+    {values: filterArr(monthlyData.followers), color: getCS('--green'), area: true, name: 'Seg. netos'}
+  ], fLabels, {minZero: true});
+
+  // ── Organic table ──
+  const tbody = document.querySelector('#table-organic tbody');
+  tbody.innerHTML = '';
+  fi.forEach(i => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="highlight">${MONTHS[i]}</td>
+      <td class="num">${fmt(monthlyData.views[i])}</td>
+      <td class="num">${fmt(monthlyData.reach[i])}</td>
+      <td class="num">${monthlyData.likes[i].toLocaleString()}</td>
+      <td class="num">${monthlyData.shares[i].toLocaleString()}</td>
+      <td class="num">${monthlyData.comments[i].toLocaleString()}</td>
+      <td class="num ${monthlyData.followers[i]>0?'highlight':''}">${monthlyData.followers[i]>0?'+':''}${monthlyData.followers[i]}</td>`;
+    tbody.appendChild(tr);
+  });
+
+  // ── Ads KPIs ──
+  const filteredAds = adsData.filter(d => activeMonths.has(d.mi));
+  const adsKpis = document.querySelectorAll('#sec-ads .kpi-card');
+  const tAdsCost = filteredAds.reduce((s,d)=>s+d.cost,0);
+  const tAdsImp = filteredAds.reduce((s,d)=>s+d.imp,0);
+  const tAdsClicks = filteredAds.reduce((s,d)=>s+d.clicks,0);
+  adsKpis[0].querySelector('.kpi-value').textContent = fmtMoney(tAdsCost);
+  adsKpis[0].querySelector('.kpi-sub').textContent = `MXN ${periodText}`;
+  adsKpis[1].querySelector('.kpi-value').textContent = fmt(tAdsImp);
+  adsKpis[2].querySelector('.kpi-value').textContent = fmt(tAdsClicks);
+
+  // ── Ads stacked bars ──
+  const adsSpendByType = {
+    'Reconocimiento': fLabels.map((_, j) => {
+      const row = adsData.find(d => d.mi === fi[j] && d.type === 'Reconocimiento');
+      return row ? row.cost : 0;
+    }),
+    'Visualizaciones': fLabels.map((_, j) => {
+      const row = adsData.find(d => d.mi === fi[j] && d.type === 'Visualizaciones');
+      return row ? row.cost : 0;
+    }),
+    'Ventas': fLabels.map((_, j) => {
+      const row = adsData.find(d => d.mi === fi[j] && d.type === 'Ventas');
+      return row ? row.cost : 0;
+    })
+  };
+  drawStackedBars('chart-ads-spend', fLabels, adsSpendByType, [getCS('--red'), getCS('--blue'), getCS('--green')]);
+
+  // ── Ads pie ──
+  const totalByType = {};
+  filteredAds.forEach(d => { totalByType[d.type] = (totalByType[d.type]||0) + d.cost; });
+  drawDonut('chart-ads-pie', [
+    {label:'Reconocimiento', value:totalByType['Reconocimiento']||0, color:getCS('--red')},
+    {label:'Visualizaciones', value:totalByType['Visualizaciones']||0, color:getCS('--blue')},
+    {label:'Ventas', value:totalByType['Ventas']||0, color:getCS('--green')}
+  ]);
+
+  // ── Ads table ──
+  const adsTbody = document.querySelector('#table-ads tbody');
+  adsTbody.innerHTML = '';
+  filteredAds.forEach(d => {
+    const badgeClass = d.type === 'Reconocimiento' ? 'badge-red' : d.type === 'Ventas' ? 'badge-green' : 'badge-blue';
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="highlight">${d.month}</td>
+      <td><span class="badge ${badgeClass}">${d.type}</span></td>
+      <td class="num">${fmtMoney(d.cost)}</td>
+      <td class="num">${fmt(d.imp)}</td>
+      <td class="num">${fmt(d.reach)}</td>
+      <td class="num">${d.clicks.toLocaleString()}</td>
+      <td class="num">${d.count}</td>`;
+    adsTbody.appendChild(tr);
+  });
+
+  // ── Social Listening ──
+  const slColors = {
+    'Comentarios positivos': getCS('--green'),
+    'Defectos del producto': getCS('--red'),
+    'Refacciones/Repuestos': getCS('--navy'),
+    'Off-topic': getCS('--text-muted'),
+    'Disponibilidad': getCS('--blue'),
+    'Precio': '#e8a020',
+    'Garantía/Servicio': '#9966cc'
+  };
+  const slDatasets = Object.entries(slData.categories).map(([cat, vals]) => ({
+    values: filterArr(vals), color: slColors[cat] || '#888', area: false, name: cat
+  }));
+  drawLineChart('chart-sl-trend', slDatasets.slice(0, 3), fLabels, {minZero: true});
+
+  // SL bars - latest selected month
+  const slLatest = document.getElementById('sl-latest-bars');
+  // Remove old bars, keep chart-header
+  slLatest.querySelectorAll('.sl-bar-group').forEach(el => el.remove());
+  const categories = Object.keys(slData.categories);
+  const lastIdx = fi.length > 0 ? fi[fi.length - 1] : 7;
+  slLatest.querySelector('.chart-title').textContent = `${MONTHS[lastIdx]} 2026`;
+  const latestVals = categories.map(c => slData.categories[c][lastIdx]);
+  const latestTotal = latestVals.reduce((a,b)=>a+b,0);
+  slLatest.querySelector('.badge').textContent = `${latestTotal} comentarios`;
+  const maxSL = Math.max(...latestVals, 1);
+  categories.forEach((cat, i) => {
+    const val = latestVals[i];
+    const div = document.createElement('div');
+    div.className = 'sl-bar-group';
+    div.innerHTML = `<div class="sl-bar-label"><span>${cat}</span><span>${val}</span></div>
+      <div class="sl-bar-track"><div class="sl-bar-fill" style="width:${(val/maxSL)*100}%;background:${slColors[cat]}"></div></div>`;
+    slLatest.appendChild(div);
+  });
+
+  // SL bars - accumulated for selected months
+  const slTotal = document.getElementById('sl-total-bars');
+  slTotal.querySelectorAll('.sl-bar-group').forEach(el => el.remove());
+  const totalVals = categories.map(c => fi.reduce((s,i) => s + slData.categories[c][i], 0));
+  const totalBadge = totalVals.reduce((a,b)=>a+b,0);
+  slTotal.querySelector('.chart-header').innerHTML = `<span class="chart-title">Acumulado ${allSelected ? '2026' : periodText}</span><span class="badge badge-navy">${totalBadge} comentarios</span>`;
+  const maxTotal = Math.max(...totalVals, 1);
+  categories.forEach((cat, i) => {
+    const val = totalVals[i];
+    const div = document.createElement('div');
+    div.className = 'sl-bar-group';
+    div.innerHTML = `<div class="sl-bar-label"><span>${cat}</span><span>${val}</span></div>
+      <div class="sl-bar-track"><div class="sl-bar-fill" style="width:${(val/maxTotal)*100}%;background:${slColors[cat]}"></div></div>`;
+    slTotal.appendChild(div);
+  });
+
+  // ── Demographics (static — not month-dependent) ──
+  drawGenderChart('chart-gender', demographics.gender);
+
+  const ageBars = document.getElementById('age-bars');
+  ageBars.innerHTML = '';
+  const ageColors = [getCS('--blue'), getCS('--navy'), getCS('--green'), getCS('--red'), '#9966cc'];
+  demographics.age.forEach((d, i) => {
+    const div = document.createElement('div');
+    div.className = 'demo-bar-row';
+    div.innerHTML = `<span class="demo-bar-name">${d.name}</span>
+      <div class="demo-bar-track"><div class="demo-bar-fill" style="width:${d.pct}%;background:${ageColors[i]}">${d.pct > 10 ? d.pct+'%' : ''}</div></div>
+      <span class="demo-bar-pct">${d.pct}%</span>`;
+    ageBars.appendChild(div);
+  });
+
+  const cityBars = document.getElementById('city-bars');
+  cityBars.innerHTML = '';
+  demographics.cities.forEach((d, i) => {
+    const div = document.createElement('div');
+    div.className = 'demo-bar-row';
+    div.innerHTML = `<span class="demo-bar-name">${d.name}</span>
+      <div class="demo-bar-track"><div class="demo-bar-fill" style="width:${d.pct*10}%;background:var(--red);opacity:${1 - i*0.08}">${d.pct > 3 ? d.pct+'%' : ''}</div></div>
+      <span class="demo-bar-pct">${d.pct}%</span>`;
+    cityBars.appendChild(div);
+  });
+
+  // ── Benchmark (static) ──
+  const bmCards = document.getElementById('benchmark-cards');
+  bmCards.innerHTML = '';
+  const bmMetrics = ['engagement','views','likes','comments','posting'];
+  const bmLabels = ['Engagement','Views','Likes','Comments','Posting'];
+  benchmarkData.forEach(brand => {
+    const card = document.createElement('div');
+    card.className = 'benchmark-card';
+    let html = `<div class="benchmark-brand"><span style="width:10px;height:10px;border-radius:3px;background:${brand.color};display:inline-block"></span>${brand.brand}</div>`;
+    bmMetrics.forEach((m, i) => {
+      const val = brand[m];
+      html += `<div class="benchmark-score-bar">
+        <div class="benchmark-score-label"><span>${bmLabels[i]}</span><span>${val}</span></div>
+        <div class="benchmark-score-track"><div class="benchmark-score-fill" style="width:${val}%;background:${brand.color}"></div></div>
+      </div>`;
+    });
+    if (brand.score) {
+      html += `<div style="margin-top:8px;font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">Score: <strong style="color:var(--text)">${brand.score}</strong></div>`;
+    }
+    card.innerHTML = html;
+    bmCards.appendChild(card);
+  });
+
+  const bmSvg = document.getElementById('chart-benchmark');
+  bmSvg.innerHTML = '';
+  const bmW = 720, bmH = 240;
+  const bmPad = {t:20, r:20, b:40, l:100};
+  const bmCW = bmW - bmPad.l - bmPad.r;
+  const bmCH = bmH - bmPad.t - bmPad.b;
+  const bmBarH2 = bmCH / bmLabels.length;
+  const brandBarH = (bmBarH2 - 8) / benchmarkData.length;
+
+  bmLabels.forEach((label, li) => {
+    const y = bmPad.t + bmBarH2 * li;
+    bmSvg.appendChild(svgEl('line', {x1:bmPad.l, y1:y+bmBarH2, x2:bmW-bmPad.r, y2:y+bmBarH2, class:'grid-line'}));
+    bmSvg.appendChild(svgEl('text', {x:bmPad.l-8, y:y+bmBarH2/2+4, 'text-anchor':'end', class:'axis-label', 'font-size':'10'}));
+    bmSvg.lastChild.textContent = label;
+    benchmarkData.forEach((brand, bi) => {
+      const val = brand[bmMetrics[li]];
+      const bw = (val / 100) * bmCW;
+      const by = y + 4 + brandBarH * bi;
+      bmSvg.appendChild(svgEl('rect', {x:bmPad.l, y:by, width:Math.max(bw,2), height:brandBarH-2, fill:brand.color, rx:2, opacity:0.8}));
+      if (bw > 30) {
+        bmSvg.appendChild(svgEl('text', {x:bmPad.l+bw-4, y:by+brandBarH/2+1, 'text-anchor':'end', 'font-size':'8', fill:'#fff', 'font-weight':'600'}));
+        bmSvg.lastChild.textContent = val;
+      }
+    });
+  });
+  benchmarkData.forEach((brand, i) => {
+    const x = bmPad.l + i * 140;
+    bmSvg.appendChild(svgEl('rect', {x, y:bmH-16, width:10, height:10, fill:brand.color, rx:2}));
+    bmSvg.appendChild(svgEl('text', {x:x+14, y:bmH-7, class:'axis-label', 'font-size':'10'}));
+    bmSvg.lastChild.textContent = brand.brand;
+  });
+}
+
+// ── TAB NAVIGATION ──
+document.getElementById('nav').addEventListener('click', e => {
+  if (!e.target.classList.contains('nav-tab')) return;
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  e.target.classList.add('active');
+  document.getElementById('sec-' + e.target.dataset.tab).classList.add('active');
+});
+
+// ── MONTH FILTER ──
+function syncAllBtn() {
+  const allBtn = document.querySelector('.filter-pill.all-btn');
+  if (activeMonths.size === 8) allBtn.classList.add('active');
+  else allBtn.classList.remove('active');
+}
+
+document.getElementById('filter-bar').addEventListener('click', e => {
+  const pill = e.target.closest('.filter-pill');
+  if (!pill) return;
+  const m = pill.dataset.month;
+
+  if (m === 'all') {
+    // Toggle all
+    if (activeMonths.size === 8) {
+      // Deselect all — keep none (show empty state)
+      activeMonths.clear();
+      document.querySelectorAll('.filter-pill:not(.all-btn)').forEach(p => p.classList.remove('active'));
+    } else {
+      // Select all
+      for (let i = 0; i < 8; i++) activeMonths.add(i);
+      document.querySelectorAll('.filter-pill:not(.all-btn)').forEach(p => p.classList.add('active'));
+    }
+  } else {
+    const idx = parseInt(m);
+    if (activeMonths.has(idx)) {
+      activeMonths.delete(idx);
+      pill.classList.remove('active');
+    } else {
+      activeMonths.add(idx);
+      pill.classList.add('active');
+    }
+  }
+  syncAllBtn();
+  if (activeMonths.size > 0) renderAll();
+});
+
+// ── INIT ──
+// Defer initial render until dashboard is visible (after auth)
+function tryRender() {
+  if (document.getElementById('dashboard-wrap').style.display !== 'none') {
+    renderAll();
+  } else {
+    setTimeout(tryRender, 200);
+  }
+}
+tryRender();
+
+// Re-render on theme change
+const observer = new MutationObserver(() => renderAll());
+observer.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderAll);
+</script>
+
+</body>
+</html>
