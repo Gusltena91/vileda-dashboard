@@ -1,16 +1,7 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vileda TikTok 2026 — Dashboard</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <style>
-
-
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Vileda TikTok 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&display=swap');
 
 :root {
   --red: #ea0029;
@@ -759,256 +750,7 @@ svg .hit-area:hover ~ circle { r: 5; }
   .nav-tab { padding: 8px 12px; font-size: 12px; }
   .filter-pill { padding: 4px 10px; font-size: 11px; }
 }
-
-
-/* ── AUTH SCREEN ── */
-.auth-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: var(--bg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  transition: opacity 0.4s, visibility 0.4s;
-}
-.auth-overlay.hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-.auth-card {
-  width: 100%;
-  max-width: 400px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-elevated);
-  padding: 40px 32px;
-  text-align: center;
-}
-.auth-logo {
-  width: 56px;
-  height: 56px;
-  background: var(--red);
-  border-radius: var(--radius);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 20px;
-  margin: 0 auto 20px;
-}
-.auth-title {
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 4px;
-}
-.auth-subtitle {
-  font-size: 13px;
-  color: var(--text-muted);
-  margin-bottom: 28px;
-}
-.auth-form { display: flex; flex-direction: column; gap: 14px; }
-.auth-input {
-  width: 100%;
-  padding: 12px 16px;
-  font-size: 14px;
-  font-family: var(--font-body);
-  background: var(--bg-card-alt);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  color: var(--text);
-  outline: none;
-  transition: border-color 0.15s;
-  box-sizing: border-box;
-}
-.auth-input:focus {
-  border-color: var(--red);
-  box-shadow: 0 0 0 3px rgba(234,0,41,0.1);
-}
-.auth-input::placeholder { color: var(--text-muted); }
-.auth-btn {
-  width: 100%;
-  padding: 12px;
-  font-size: 14px;
-  font-weight: 600;
-  font-family: var(--font-body);
-  background: var(--red);
-  color: #fff;
-  border: none;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: background 0.15s, transform 0.1s;
-  margin-top: 4px;
-}
-.auth-btn:hover { background: #cc0024; }
-.auth-btn:active { transform: scale(0.98); }
-.auth-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-  transform: none;
-}
-.auth-links {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 18px;
-  font-size: 13px;
-}
-.auth-link {
-  color: var(--navy);
-  text-decoration: none;
-  cursor: pointer;
-  font-weight: 500;
-}
-.auth-link:hover { text-decoration: underline; }
-.auth-error {
-  background: rgba(234,0,41,0.08);
-  color: var(--red-soft);
-  font-size: 13px;
-  padding: 10px 14px;
-  border-radius: var(--radius-sm);
-  display: none;
-}
-.auth-error.visible { display: block; }
-.auth-success {
-  background: rgba(122,181,46,0.1);
-  color: var(--green);
-  font-size: 13px;
-  padding: 10px 14px;
-  border-radius: var(--radius-sm);
-  display: none;
-}
-.auth-success.visible { display: block; }
-.auth-divider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--text-muted);
-  font-size: 12px;
-  margin: 4px 0;
-}
-.auth-divider::before,
-.auth-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--border);
-}
-.auth-footer-text {
-  font-size: 11px;
-  color: var(--text-muted);
-  margin-top: 24px;
-  font-family: var(--font-mono);
-}
-/* Logout button in header */
-.logout-btn {
-  padding: 6px 14px;
-  font-size: 12px;
-  font-weight: 500;
-  font-family: var(--font-body);
-  color: var(--text-muted);
-  background: var(--bg-card-alt);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  cursor: pointer;
-  transition: all 0.15s;
-  white-space: nowrap;
-}
-.logout-btn:hover {
-  color: var(--red);
-  border-color: var(--red-soft);
-  background: rgba(234,0,41,0.06);
-}
-.user-greeting {
-  font-size: 12px;
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-}
-/* Loading spinner */
-.auth-spinner {
-  display: inline-block;
-  width: 18px;
-  height: 18px;
-  border: 2px solid rgba(255,255,255,0.3);
-  border-top-color: #fff;
-  border-radius: 50%;
-  animation: spin 0.6s linear infinite;
-  vertical-align: middle;
-  margin-right: 6px;
-}
-@keyframes spin { to { transform: rotate(360deg); } }
-
-  </style>
-</head>
-<body>
-
-
-<!-- ════════ AUTH SCREEN ════════ -->
-<div class="auth-overlay" id="auth-overlay">
-  <div class="auth-card">
-    <div class="auth-logo">V</div>
-
-    <!-- LOGIN FORM -->
-    <div id="form-login">
-      <div class="auth-title">Vileda Dashboard</div>
-      <div class="auth-subtitle">Inicia sesión para ver el reporte</div>
-      <div class="auth-error" id="login-error"></div>
-      <form class="auth-form" id="login-form" onsubmit="return false">
-        <input class="auth-input" type="email" id="login-email" placeholder="Correo electrónico" required autocomplete="email">
-        <input class="auth-input" type="password" id="login-password" placeholder="Contraseña" required autocomplete="current-password">
-        <button class="auth-btn" type="submit" id="login-btn">Iniciar sesión</button>
-      </form>
-      <div class="auth-links">
-        <a class="auth-link" onclick="showForm('signup')">Crear cuenta</a>
-        <a class="auth-link" onclick="showForm('reset')">Olvidé mi contraseña</a>
-      </div>
-    </div>
-
-    <!-- SIGNUP FORM -->
-    <div id="form-signup" style="display:none">
-      <div class="auth-title">Crear cuenta</div>
-      <div class="auth-subtitle">Regístrate para acceder al dashboard</div>
-      <div class="auth-error" id="signup-error"></div>
-      <form class="auth-form" id="signup-form" onsubmit="return false">
-        <input class="auth-input" type="text" id="signup-name" placeholder="Nombre completo" required autocomplete="name">
-        <input class="auth-input" type="email" id="signup-email" placeholder="Correo electrónico" required autocomplete="email">
-        <input class="auth-input" type="password" id="signup-password" placeholder="Contraseña (mín. 6 caracteres)" required minlength="6" autocomplete="new-password">
-        <button class="auth-btn" type="submit" id="signup-btn">Crear cuenta</button>
-      </form>
-      <div class="auth-links">
-        <a class="auth-link" onclick="showForm('login')">Ya tengo cuenta</a>
-      </div>
-    </div>
-
-    <!-- RESET PASSWORD FORM -->
-    <div id="form-reset" style="display:none">
-      <div class="auth-title">Restablecer contraseña</div>
-      <div class="auth-subtitle">Te enviaremos un enlace a tu correo</div>
-      <div class="auth-error" id="reset-error"></div>
-      <div class="auth-success" id="reset-success"></div>
-      <form class="auth-form" id="reset-form" onsubmit="return false">
-        <input class="auth-input" type="email" id="reset-email" placeholder="Correo electrónico" required autocomplete="email">
-        <button class="auth-btn" type="submit" id="reset-btn">Enviar enlace</button>
-      </form>
-      <div class="auth-links">
-        <a class="auth-link" onclick="showForm('login')">Volver al login</a>
-      </div>
-    </div>
-
-    <div class="auth-footer-text">Powered by IMA · Imagine Marketing Agency</div>
-  </div>
-</div>
-
-
-<!-- ════════ DASHBOARD (hidden until auth) ════════ -->
-<div id="dashboard-wrap" style="display:none">
-
+</style>
 
 <!-- TOOLTIP -->
 <div class="chart-tooltip" id="tooltip"></div>
@@ -1023,11 +765,8 @@ svg .hit-area:hover ~ circle { r: 5; }
     </div>
   </div>
   <div class="header-meta">
-    <span><span class="dot"></span> Datos actualizados a Agosto 2026</span>
+    <span><span class="dot"></span> Datos actualizados a Noviembre 2026</span>
     <span class="powered-by">by IMA</span>
-  
-    <span class="user-greeting" id="user-greeting"></span>
-    <button class="logout-btn" onclick="doLogout()">Cerrar sesión</button>
   </div>
 </header>
 
@@ -1053,35 +792,38 @@ svg .hit-area:hover ~ circle { r: 5; }
   <button class="filter-pill active" data-month="5">Jun</button>
   <button class="filter-pill active" data-month="6">Jul</button>
   <button class="filter-pill active" data-month="7">Ago</button>
+  <button class="filter-pill active" data-month="8">Sep</button>
+  <button class="filter-pill active" data-month="9">Oct</button>
+  <button class="filter-pill active" data-month="10">Nov</button>
 </div>
 
 <!-- ════════ OVERVIEW ════════ -->
 <section class="section active" id="sec-overview">
-  <p class="section-title">KPIs Acumulados Ene–Ago 2026</p>
+  <p class="section-title">KPIs Acumulados Ene–Nov 2026</p>
   <div class="kpi-grid">
     <div class="kpi-card">
       <div class="kpi-label">Visualizaciones</div>
-      <div class="kpi-value">23.98M</div>
-      <div class="kpi-sub">Promedio 3.0M / mes</div>
+      <div class="kpi-value">30.68M</div>
+      <div class="kpi-sub">Promedio 2.79M / mes</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Alcance</div>
-      <div class="kpi-value">23.69M</div>
-      <div class="kpi-sub">Promedio 2.96M / mes</div>
+      <div class="kpi-value">30.27M</div>
+      <div class="kpi-sub">Promedio 2.75M / mes</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Interacciones</div>
-      <div class="kpi-value">17,488</div>
+      <div class="kpi-value">20,895</div>
       <div class="kpi-sub">Likes + Shares + Comments</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Seguidores Netos</div>
-      <div class="kpi-value">+726</div>
+      <div class="kpi-value">+778</div>
       <div class="kpi-sub">Crecimiento acumulado</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Inversión Ads</div>
-      <div class="kpi-value">$165.3K</div>
+      <div class="kpi-value">$219.9K</div>
       <div class="kpi-sub">MXN acumulado</div>
     </div>
     <div class="kpi-card">
@@ -1362,281 +1104,205 @@ svg .hit-area:hover ~ circle { r: 5; }
   <span>Fuente: TikTok Ads API + Metricool</span>
 </footer>
 
-
-</div>
-
-<!-- Firebase Auth SDK -->
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script>
-// ══════════════════════════════════════════
-// ⚙️  FIREBASE CONFIG — REPLACE WITH YOUR VALUES
-// ══════════════════════════════════════════
-const firebaseConfig = {
-  apiKey: "AIzaSyB9ZY4TUBapHwXmIUX2b19yakU2TnGJZbM",
-  authDomain: "vileda-dashboard.firebaseapp.com",
-  projectId: "vileda-dashboard",
-  storageBucket: "vileda-dashboard.firebasestorage.app",
-  messagingSenderId: "837157012781",
-  appId: "1:837157012781:web:f990a0bbfcfb8dd5fcffa4"
-};
-
-// ⚙️  GOOGLE APPS SCRIPT WEB APP URL
-const USERS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyWS_LU1ary9FRCWwai4MxVkP87_YlJTeZ1Oudf9ZbOVhMiH5P65WzmQzN8LeETT3o/exec";
-// ══════════════════════════════════════════
-
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-
-// ── AUTH UI LOGIC ──
-function showForm(name) {
-  ['login','signup','reset'].forEach(f => {
-    document.getElementById('form-' + f).style.display = f === name ? 'block' : 'none';
-  });
-  // Clear errors
-  document.querySelectorAll('.auth-error, .auth-success').forEach(el => el.classList.remove('visible'));
-}
-
-function showError(formName, msg) {
-  const el = document.getElementById(formName + '-error');
-  el.textContent = msg;
-  el.classList.add('visible');
-}
-
-function setLoading(btn, loading) {
-  if (loading) {
-    btn.disabled = true;
-    btn.dataset.origText = btn.textContent;
-    btn.innerHTML = '<span class="auth-spinner"></span>Cargando...';
-  } else {
-    btn.disabled = false;
-    btn.textContent = btn.dataset.origText || btn.textContent;
-  }
-}
-
-// Log user to Google Sheets via Apps Script webhook
-function logUserToSheet(email, name, action) {
-  if (!USERS_WEBHOOK_URL || USERS_WEBHOOK_URL.startsWith('YOUR_')) return;
-  try {
-    fetch(USERS_WEBHOOK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({ email, name, action, timestamp: new Date().toISOString() })
-    }).catch(() => {}); // Fire and forget
-  } catch(e) {}
-}
-
-// LOGIN
-document.getElementById('login-form').addEventListener('submit', async () => {
-  const btn = document.getElementById('login-btn');
-  const email = document.getElementById('login-email').value.trim();
-  const password = document.getElementById('login-password').value;
-  document.querySelectorAll('.auth-error').forEach(el => el.classList.remove('visible'));
-  setLoading(btn, true);
-  try {
-    await auth.signInWithEmailAndPassword(email, password);
-    logUserToSheet(email, '', 'login');
-  } catch (err) {
-    const msgs = {
-      'auth/user-not-found': 'No existe una cuenta con este correo',
-      'auth/wrong-password': 'Contraseña incorrecta',
-      'auth/invalid-email': 'Correo no válido',
-      'auth/too-many-requests': 'Demasiados intentos. Espera un momento',
-      'auth/invalid-credential': 'Credenciales incorrectas'
-    };
-    showError('login', msgs[err.code] || 'Error: ' + err.message);
-    setLoading(btn, false);
-  }
-});
-
-// SIGNUP
-document.getElementById('signup-form').addEventListener('submit', async () => {
-  const btn = document.getElementById('signup-btn');
-  const name = document.getElementById('signup-name').value.trim();
-  const email = document.getElementById('signup-email').value.trim();
-  const password = document.getElementById('signup-password').value;
-  document.querySelectorAll('.auth-error').forEach(el => el.classList.remove('visible'));
-  setLoading(btn, true);
-  try {
-    const cred = await auth.createUserWithEmailAndPassword(email, password);
-    await cred.user.updateProfile({ displayName: name });
-    logUserToSheet(email, name, 'signup');
-  } catch (err) {
-    const msgs = {
-      'auth/email-already-in-use': 'Ya existe una cuenta con este correo',
-      'auth/weak-password': 'La contraseña debe tener al menos 6 caracteres',
-      'auth/invalid-email': 'Correo no válido'
-    };
-    showError('signup', msgs[err.code] || 'Error: ' + err.message);
-    setLoading(btn, false);
-  }
-});
-
-// RESET PASSWORD
-document.getElementById('reset-form').addEventListener('submit', async () => {
-  const btn = document.getElementById('reset-btn');
-  const email = document.getElementById('reset-email').value.trim();
-  document.querySelectorAll('.auth-error, .auth-success').forEach(el => el.classList.remove('visible'));
-  setLoading(btn, true);
-  try {
-    await auth.sendPasswordResetEmail(email);
-    const el = document.getElementById('reset-success');
-    el.textContent = 'Se envió el enlace a ' + email;
-    el.classList.add('visible');
-    setLoading(btn, false);
-  } catch (err) {
-    showError('reset', 'No se pudo enviar el enlace. Verifica el correo.');
-    setLoading(btn, false);
-  }
-});
-
-// AUTH STATE — gate the dashboard
-auth.onAuthStateChanged(user => {
-  const overlay = document.getElementById('auth-overlay');
-  const dashboard = document.getElementById('dashboard-wrap');
-  const greeting = document.getElementById('user-greeting');
-  if (user) {
-    overlay.classList.add('hidden');
-    dashboard.style.display = 'block';
-    if (greeting) greeting.textContent = user.displayName || user.email;
-  } else {
-    overlay.classList.remove('hidden');
-    dashboard.style.display = 'none';
-    showForm('login');
-  }
-});
-
-// LOGOUT
-function doLogout() {
-  auth.signOut();
-}
-</script>
-
-
-<!-- Dashboard Logic -->
 <script>
 // ── DATA_START ──
-const MONTHS = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago'];
+const MONTHS = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov'];
 const monthlyData = {
-  views: [3260352, 3137280, 2815093, 1661814, 2663544, 2548487, 5547702, 2341823],
-  reach: [3220437, 3093342, 2772915, 1629058, 2619267, 2507888, 5520627, 2323492],
-  likes: [3454, 2171, 1938, 1516, 1235, 1250, 2236, 928],
-  shares: [554, 405, 315, 273, 196, 172, 237, 98],
-  comments: [142, 156, 37, 34, 61, 28, 42, 10],
-  followers: [323, 137, 53, 35, 19, 26, 103, 30]
+  views: [3260352,3137280,2815093,1661814,2663544,2548487,5547702,2341823,1870130,1994874,2836270],
+  reach: [3220437,3093342,2772915,1629058,2619267,2507888,5520627,2323492,1828135,1962557,2796247],
+  likes: [3454,2171,1938,1516,1235,1250,2236,928,964,916,1024],
+  shares: [554,405,315,273,196,172,237,98,141,156,143],
+  comments: [142,156,37,34,61,28,42,10,32,13,18],
+  followers: [323,137,53,35,19,26,103,30,18,2,32]
 };
 
 const slData = {
-  months: ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago'],
+  months: ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov'],
   categories: {
-    'Comentarios positivos': [19,48,10,15,15,12,5,2],
-    'Defectos del producto': [0,13,11,7,15,6,3,0],
-    'Refacciones/Repuestos': [5,6,0,1,3,4,2,2],
-    'Off-topic': [5,13,5,5,3,3,2,0],
-    'Disponibilidad': [1,2,2,3,0,3,3,1],
-    'Precio': [2,0,8,1,1,0,1,1],
-    'Garantía/Servicio': [0,4,0,1,2,1,2,1]
+    'Comentarios positivos': [19,48,10,15,15,12,5,2,2,1,0],
+    'Defectos del producto': [0,13,11,7,15,6,3,0,4,0,1],
+    'Refacciones/Repuestos': [5,6,0,1,3,4,2,2,1,0,0],
+    'Off-topic': [5,13,5,5,3,3,2,0,1,1,0],
+    'Disponibilidad': [1,2,2,3,0,3,3,1,3,3,0],
+    'Precio': [2,0,8,1,1,0,1,1,0,0,1],
+    'Garantía/Servicio': [0,4,0,1,2,1,2,1,0,0,0]
   }
 };
 
 const adsData = [
-  {month:'Ene',mi:0,type:'Reconocimiento',cost:11897,imp:2521444,reach:2055753,clicks:3526,count:4},
-  {month:'Ene',mi:0,type:'Visualizaciones',cost:5130,imp:328685,reach:115662,clicks:718,count:4},
-  {month:'Ene',mi:0,type:'Ventas',cost:3568,imp:81233,reach:27582,clicks:8423,count:4},
-  {month:'Feb',mi:1,type:'Reconocimiento',cost:11312,imp:2730297,reach:790196,clicks:2611,count:12},
-  {month:'Feb',mi:1,type:'Visualizaciones',cost:5184,imp:335037,reach:156186,clicks:432,count:4},
-  {month:'Feb',mi:1,type:'Ventas',cost:3194,imp:99673,reach:16620,clicks:5959,count:3},
-  {month:'Mar',mi:2,type:'Reconocimiento',cost:12761,imp:2686336,reach:2069256,clicks:3042,count:8},
-  {month:'Mar',mi:2,type:'Visualizaciones',cost:9747,imp:550957,reach:144560,clicks:861,count:7},
-  {month:'Mar',mi:2,type:'Ventas',cost:1654,imp:28177,reach:10212,clicks:2880,count:3},
-  {month:'Abr',mi:3,type:'Reconocimiento',cost:5419,imp:1106463,reach:894079,clicks:1132,count:3},
-  {month:'Abr',mi:3,type:'Visualizaciones',cost:6842,imp:314797,reach:87177,clicks:501,count:3},
-  {month:'Abr',mi:3,type:'Ventas',cost:4221,imp:122305,reach:39293,clicks:6030,count:4},
-  {month:'May',mi:4,type:'Reconocimiento',cost:12634,imp:2283218,reach:1608120,clicks:2205,count:5},
-  {month:'May',mi:4,type:'Visualizaciones',cost:2811,imp:130921,reach:54973,clicks:193,count:3},
-  {month:'May',mi:4,type:'Ventas',cost:3465,imp:63928,reach:20906,clicks:3351,count:4},
-  {month:'Jun',mi:5,type:'Reconocimiento',cost:12298,imp:2453976,reach:1852291,clicks:2426,count:9},
-  {month:'Jun',mi:5,type:'Visualizaciones',cost:2044,imp:76948,reach:33762,clicks:97,count:3},
-  {month:'Jun',mi:5,type:'Ventas',cost:4734,imp:92238,reach:24745,clicks:3507,count:2},
-  {month:'Jul',mi:6,type:'Reconocimiento',cost:27748,imp:4913111,reach:1975508,clicks:6878,count:4},
-  {month:'Jul',mi:6,type:'Visualizaciones',cost:409,imp:16304,reach:10291,clicks:23,count:2},
-  {month:'Jul',mi:6,type:'Ventas',cost:831,imp:10714,reach:8044,clicks:499,count:1},
-  {month:'Ago',mi:7,type:'Reconocimiento',cost:9395,imp:2348573,reach:1680607,clicks:2546,count:3},
-  {month:'Ago',mi:7,type:'Visualizaciones',cost:4803,imp:284544,reach:89361,clicks:472,count:3},
-  {month:'Ago',mi:7,type:'Ventas',cost:3335,imp:27635,reach:7989,clicks:5463,count:4}
+  // Ene
+  {month:'Ene',mi:0,type:'Reconocimiento',cost:11895,imp:2521444,reach:2055753,clicks:3526,count:4},
+  {month:'Ene',mi:0,type:'Ventas',cost:3566,imp:81233,reach:27582,clicks:8423,count:4},
+  {month:'Ene',mi:0,type:'Visualizaciones',cost:5128,imp:328685,reach:115662,clicks:718,count:4},
+  // Feb
+  {month:'Feb',mi:1,type:'Reconocimiento',cost:11546,imp:2494744,reach:1790300,clicks:3618,count:12},
+  {month:'Feb',mi:1,type:'Ventas',cost:2952,imp:95966,reach:28255,clicks:5651,count:3},
+  {month:'Feb',mi:1,type:'Visualizaciones',cost:5183,imp:335037,reach:156186,clicks:432,count:4},
+  // Mar
+  {month:'Mar',mi:2,type:'Reconocimiento',cost:12584,imp:2686336,reach:2069256,clicks:3042,count:8},
+  {month:'Mar',mi:2,type:'Ventas',cost:1653,imp:28177,reach:10212,clicks:2880,count:3},
+  {month:'Mar',mi:2,type:'Visualizaciones',cost:9744,imp:550957,reach:144560,clicks:861,count:7},
+  // Abr
+  {month:'Abr',mi:3,type:'Reconocimiento',cost:5417,imp:1106463,reach:894079,clicks:1132,count:3},
+  {month:'Abr',mi:3,type:'Ventas',cost:4219,imp:122305,reach:39293,clicks:6030,count:4},
+  {month:'Abr',mi:3,type:'Visualizaciones',cost:6841,imp:314797,reach:87177,clicks:501,count:3},
+  // May
+  {month:'May',mi:4,type:'Reconocimiento',cost:12631,imp:2283218,reach:1608120,clicks:2205,count:5},
+  {month:'May',mi:4,type:'Ventas',cost:3463,imp:63928,reach:20906,clicks:3351,count:4},
+  {month:'May',mi:4,type:'Visualizaciones',cost:2809,imp:130921,reach:54973,clicks:193,count:3},
+  // Jun
+  {month:'Jun',mi:5,type:'Reconocimiento',cost:12294,imp:2453976,reach:1852291,clicks:2426,count:9},
+  {month:'Jun',mi:5,type:'Ventas',cost:4733,imp:92238,reach:24745,clicks:3507,count:2},
+  {month:'Jun',mi:5,type:'Visualizaciones',cost:2043,imp:76948,reach:33762,clicks:97,count:3},
+  // Jul
+  {month:'Jul',mi:6,type:'Reconocimiento',cost:18840,imp:3951000,reach:3845956,clicks:6878,count:4},
+  {month:'Jul',mi:6,type:'Ventas',cost:4348,imp:10714,reach:8302,clicks:499,count:1},
+  {month:'Jul',mi:6,type:'Visualizaciones',cost:5797,imp:65304,reach:64907,clicks:23,count:2},
+  // Ago
+  {month:'Ago',mi:7,type:'Reconocimiento',cost:9394,imp:2348573,reach:1680607,clicks:2546,count:3},
+  {month:'Ago',mi:7,type:'Ventas',cost:3333,imp:27635,reach:7989,clicks:5463,count:4},
+  {month:'Ago',mi:7,type:'Visualizaciones',cost:4802,imp:284544,reach:89361,clicks:472,count:3},
+  // Sep
+  {month:'Sep',mi:8,type:'Reconocimiento',cost:7349,imp:1633190,reach:1461483,clicks:1773,count:8},
+  {month:'Sep',mi:8,type:'Ventas',cost:5130,imp:50209,reach:13771,clicks:11455,count:9},
+  {month:'Sep',mi:8,type:'Visualizaciones',cost:2685,imp:105704,reach:60411,clicks:188,count:7},
+  // Oct
+  {month:'Oct',mi:9,type:'Reconocimiento',cost:7802,imp:1705260,reach:1508353,clicks:2060,count:7},
+  {month:'Oct',mi:9,type:'Ventas',cost:3910,imp:26272,reach:8175,clicks:4120,count:8},
+  {month:'Oct',mi:9,type:'Visualizaciones',cost:4649,imp:158698,reach:43663,clicks:244,count:4},
+  // Nov
+  {month:'Nov',mi:10,type:'Reconocimiento',cost:11285,imp:2510792,reach:762034,clicks:2613,count:1},
+  {month:'Nov',mi:10,type:'Ventas',cost:4400,imp:28578,reach:2775,clicks:6793,count:1},
+  {month:'Nov',mi:10,type:'Visualizaciones',cost:7462,imp:275727,reach:16088,clicks:475,count:1}
 ];
 
 const metricool = {
-  months: ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago'],
-  inversion: [20595,19690,24163,16481,18909,19076,28987,17534],
-  impressions: [2931362,3165007,3265470,1543565,2478067,2623162,4940129,2660752],
-  clicks: [18726,14417,12458,10610,9184,9667,16738,12563]
+  months: ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov'],
+  inversion: [20595,19690,23989,16481,18909,19076,28987,17534,15167,16361,23147],
+  impressions: [2931362,3165007,3265470,1543565,2478067,2623162,4027018,2660752,1789310,1890230,2815097],
+  clicks: [18726,14417,12458,10610,9184,9667,16738,12563,13416,6424,9881]
 };
 
-// Benchmark per-month [Ene..Ago] — null = sin datos ese mes
+// Benchmark per-month — null = sin datos ese mes
 const benchmarkMonthly = [
   // Ene
-  [{brand:'Vileda',engagement:10,views:55,likes:10,comments:15,posting:80,score:34,color:'var(--red)'},{brand:'Reynera',engagement:10,views:95,likes:10,comments:10,posting:40,score:33,color:'var(--navy)'},{brand:'Scrub Daddy',engagement:65,views:95,likes:55,comments:25,posting:75,score:63,color:'var(--green)'},{brand:'Scotch-Brite',engagement:10,views:10,likes:10,comments:10,posting:90,score:26,color:'var(--blue)'}],
+  [
+    {brand:'Vileda',engagement:10.0,views:55.0,likes:10.0,comments:15.0,posting:80.0,score:34.0,color:'var(--red)'},
+    {brand:'Reynera',engagement:10.0,views:95.0,likes:10.0,comments:10.0,posting:40.0,score:33.0,color:'var(--navy)'},
+    {brand:'Scrub Daddy',engagement:65.0,views:95.0,likes:55.0,comments:25.0,posting:75.0,score:63.0,color:'var(--green)'},
+    {brand:'Scotch-Brite',engagement:10.0,views:10.0,likes:10.0,comments:10.0,posting:90.0,score:26.0,color:'var(--blue)'}
+  ],
   // Feb
-  [{brand:'Vileda',engagement:10,views:95,likes:15,comments:25,posting:90,score:35,color:'var(--red)'},{brand:'Reynera',engagement:10,views:95,likes:10,comments:10,posting:0,score:31.3,color:'var(--navy)'},{brand:'Scrub Daddy',engagement:25,views:95,likes:20,comments:25,posting:85,score:41.3,color:'var(--green)'},{brand:'Scotch-Brite',engagement:10,views:10,likes:10,comments:10,posting:60,score:10,color:'var(--blue)'}],
+  [
+    {brand:'Vileda',engagement:10.0,views:95.0,likes:15.0,comments:25.0,posting:90.0,score:47.0,color:'var(--red)'},
+    {brand:'Reynera',engagement:10.0,views:95.0,likes:10.0,comments:10.0,posting:0.0,score:25.0,color:'var(--navy)'},
+    {brand:'Scrub Daddy',engagement:25.0,views:95.0,likes:20.0,comments:25.0,posting:85.0,score:50.0,color:'var(--green)'},
+    {brand:'Scotch-Brite',engagement:10.0,views:10.0,likes:10.0,comments:10.0,posting:60.0,score:20.0,color:'var(--blue)'}
+  ],
   // Mar
-  [{brand:'Vileda',engagement:10,views:45,likes:10,comments:15,posting:20,score:35,color:'var(--red)'},{brand:'Reynera',engagement:10,views:30,likes:10,comments:10,posting:15,score:25,color:'var(--navy)'},{brand:'Scrub Daddy',engagement:15,views:77,likes:25,comments:15,posting:33,score:12.5,color:'var(--green)'},{brand:'Scotch-Brite',engagement:10,views:15,likes:10,comments:10,posting:12,score:12.5,color:'var(--blue)'}],
-  null, // Abr — sin datos
-  null, // May — sin datos
-  null, // Jun — sin datos
-  null, // Jul — sin datos
+  [
+    {brand:'Vileda',engagement:10.0,views:45.0,likes:10.0,comments:15.0,posting:20.0,score:20.0,color:'var(--red)'},
+    {brand:'Reynera',engagement:10.0,views:30.0,likes:10.0,comments:10.0,posting:15.0,score:15.0,color:'var(--navy)'},
+    {brand:'Scrub Daddy',engagement:15.0,views:77.0,likes:25.0,comments:15.0,posting:33.0,score:33.0,color:'var(--green)'},
+    {brand:'Scotch-Brite',engagement:10.0,views:15.0,likes:10.0,comments:10.0,posting:12.0,score:11.4,color:'var(--blue)'}
+  ],
+  // Abr
+  [
+    {brand:'Vileda',engagement:10.0,views:55.0,likes:10.0,comments:15.0,posting:20.0,score:22.0,color:'var(--red)'},
+    {brand:'Reynera',engagement:10.0,views:30.0,likes:10.0,comments:10.0,posting:15.0,score:15.0,color:'var(--navy)'},
+    {brand:'Scrub Daddy',engagement:15.0,views:67.0,likes:25.0,comments:15.0,posting:33.0,score:31.0,color:'var(--green)'},
+    {brand:'Scotch-Brite',engagement:10.0,views:15.0,likes:10.0,comments:10.0,posting:12.0,score:11.4,color:'var(--blue)'}
+  ],
+  // May
+  [
+    {brand:'Vileda',engagement:10.0,views:48.0,likes:15.0,comments:25.0,posting:90.0,score:37.6,color:'var(--red)'},
+    {brand:'Reynera',engagement:10.0,views:30.0,likes:10.0,comments:10.0,posting:0.0,score:12.0,color:'var(--navy)'},
+    {brand:'Scrub Daddy',engagement:25.0,views:72.0,likes:20.0,comments:25.0,posting:85.0,score:45.4,color:'var(--green)'},
+    {brand:'Scotch-Brite',engagement:10.0,views:10.0,likes:10.0,comments:10.0,posting:60.0,score:20.0,color:'var(--blue)'}
+  ],
+  // Jun
+  [
+    {brand:'Vileda',engagement:10.0,views:55.0,likes:10.0,comments:15.0,posting:70.0,score:32.0,color:'var(--red)'},
+    {brand:'Reynera',engagement:10.0,views:95.0,likes:10.0,comments:10.0,posting:40.0,score:33.0,color:'var(--navy)'},
+    {brand:'Scrub Daddy',engagement:10.0,views:30.0,likes:10.0,comments:25.0,posting:75.0,score:30.0,color:'var(--green)'},
+    {brand:'Scotch-Brite',engagement:10.0,views:10.0,likes:10.0,comments:10.0,posting:85.0,score:25.0,color:'var(--blue)'}
+  ],
+  // Jul
+  [
+    {brand:'Vileda',engagement:10.0,views:45.0,likes:10.0,comments:15.0,posting:20.0,score:20.0,color:'var(--red)'},
+    {brand:'Reynera',engagement:10.0,views:30.0,likes:10.0,comments:10.0,posting:15.0,score:15.0,color:'var(--navy)'},
+    {brand:'Scrub Daddy',engagement:15.0,views:77.0,likes:25.0,comments:15.0,posting:33.0,score:33.0,color:'var(--green)'},
+    {brand:'Scotch-Brite',engagement:10.0,views:15.0,likes:10.0,comments:10.0,posting:12.0,score:11.4,color:'var(--blue)'}
+  ],
   // Ago
-  [{brand:'Vileda',engagement:10,views:10,likes:10,comments:10,posting:67,score:21.4,color:'var(--red)'},{brand:'Reynera',engagement:10,views:25,likes:10,comments:10,posting:0,score:11,color:'var(--navy)'},{brand:'Scrub Daddy',engagement:15,views:95,likes:25,comments:60,posting:0,score:39,color:'var(--green)'},{brand:'Scotch-Brite',engagement:10,views:10,likes:10,comments:10,posting:78,score:23.6,color:'var(--blue)'}]
+  [
+    {brand:'Vileda',engagement:10.0,views:10.0,likes:10.0,comments:10.0,posting:80.0,score:24.0,color:'var(--red)'},
+    {brand:'Reynera',engagement:10.0,views:25.0,likes:10.0,comments:10.0,posting:12.0,score:13.4,color:'var(--navy)'},
+    {brand:'Scrub Daddy',engagement:15.0,views:95.0,likes:25.0,comments:60.0,posting:10.0,score:41.0,color:'var(--green)'},
+    {brand:'Scotch-Brite',engagement:10.0,views:10.0,likes:10.0,comments:10.0,posting:78.0,score:23.6,color:'var(--blue)'}
+  ],
+  // Sep–Nov sin datos
+  null,
+  null,
+  null
 ];
 
-// Demographics per-month [Ene..Ago]
+// Demographics per-month
 const demographics = {
   gender: [
-    [{name:'Mujer',pct:57.1},{name:'Hombre',pct:42.9}],
+    [{name:'Hombre',pct:42.9},{name:'Mujer',pct:57.1}],
     [{name:'Mujer',pct:78.2},{name:'Hombre',pct:21.8}],
     [{name:'Mujer',pct:51.7},{name:'Hombre',pct:48.3}],
     [{name:'Mujer',pct:48.4},{name:'Hombre',pct:51.6}],
     [{name:'Mujer',pct:54.7},{name:'Hombre',pct:45.3}],
     [{name:'Mujer',pct:9.6},{name:'Hombre',pct:90.4}],
     [{name:'Mujer',pct:50.2},{name:'Hombre',pct:49.8}],
-    [{name:'Mujer',pct:79.3},{name:'Hombre',pct:20.7}]
+    [{name:'Mujer',pct:79.3},{name:'Hombre',pct:20.7}],
+    [{name:'Hombre',pct:25.1},{name:'Mujer',pct:74.9}],
+    [{name:'Hombre',pct:49.3},{name:'Mujer',pct:50.7}],
+    [{name:'Hombre',pct:45.2},{name:'Mujer',pct:54.8}]
   ],
   age: [
-    [{name:'18–24',pct:3.5},{name:'25–34',pct:19.1},{name:'35–44',pct:29.6},{name:'45–54',pct:26.9},{name:'55+',pct:20.9}],
-    [{name:'18–24',pct:3.9},{name:'25–34',pct:17.9},{name:'35–44',pct:32.7},{name:'45–54',pct:25.5},{name:'55+',pct:20.0}],
-    [{name:'18–24',pct:3.2},{name:'25–34',pct:18.5},{name:'35–44',pct:32.3},{name:'45–54',pct:20.4},{name:'55+',pct:25.6}],
-    [{name:'18–24',pct:5.5},{name:'25–34',pct:10.8},{name:'35–44',pct:22.0},{name:'45–54',pct:37.4},{name:'55+',pct:24.3}],
-    [{name:'18–24',pct:5.0},{name:'25–34',pct:14.1},{name:'35–44',pct:46.5},{name:'45–54',pct:16.3},{name:'55+',pct:18.1}],
-    [{name:'18–24',pct:2.7},{name:'25–34',pct:12.7},{name:'35–44',pct:35.6},{name:'45–54',pct:24.9},{name:'55+',pct:24.1}],
-    [{name:'18–24',pct:3.6},{name:'25–34',pct:23.6},{name:'35–44',pct:30.7},{name:'45–54',pct:21.8},{name:'55+',pct:20.3}],
-    [{name:'18–24',pct:9.7},{name:'25–34',pct:35.1},{name:'35–44',pct:14.2},{name:'45–54',pct:20.1},{name:'55+',pct:20.9}]
+    [{name:'35–44',pct:29.6},{name:'45–54',pct:26.9},{name:'55+',pct:20.9},{name:'25–34',pct:19.1},{name:'18–24',pct:3.5}],
+    [{name:'35–44',pct:32.7},{name:'45–54',pct:25.5},{name:'55+',pct:20.0},{name:'25–34',pct:17.9},{name:'18–24',pct:3.9}],
+    [{name:'35–44',pct:32.3},{name:'45–54',pct:20.4},{name:'55+',pct:25.6},{name:'25–34',pct:18.5},{name:'18–24',pct:3.2}],
+    [{name:'45–54',pct:37.4},{name:'55+',pct:24.3},{name:'35–44',pct:22.0},{name:'25–34',pct:10.8},{name:'18–24',pct:5.5}],
+    [{name:'45–54',pct:16.3},{name:'55+',pct:18.1},{name:'35–44',pct:46.5},{name:'25–34',pct:14.1},{name:'18–24',pct:5.0}],
+    [{name:'35–44',pct:35.6},{name:'45–54',pct:24.9},{name:'55+',pct:24.1},{name:'25–34',pct:12.7},{name:'18–24',pct:2.7}],
+    [{name:'35–44',pct:30.7},{name:'25–34',pct:23.6},{name:'45–54',pct:21.8},{name:'55+',pct:20.3},{name:'18–24',pct:3.6}],
+    [{name:'18–24',pct:9.7},{name:'25–34',pct:35.1},{name:'35–44',pct:14.2},{name:'45–54',pct:20.1},{name:'55+',pct:20.9}],
+    [{name:'45-54',pct:31.6},{name:'35-44',pct:28.0},{name:'25-34',pct:20.6},{name:'55+',pct:16.1},{name:'18-24',pct:3.7}],
+    [{name:'35-44',pct:40.5},{name:'55+',pct:24.8},{name:'45-54',pct:17.6},{name:'25-34',pct:13.5},{name:'18-24',pct:3.6}],
+    [{name:'18–24',pct:1.8},{name:'25–34',pct:15.2},{name:'35–44',pct:29.5},{name:'45–54',pct:28.0},{name:'55+',pct:25.5}]
   ],
   cities: [
-    [{name:'CDMX',pct:19.4},{name:'Playa del Carmen',pct:12.8},{name:'Piedras Negras',pct:8.8},{name:'Dolores Hidalgo',pct:8.6},{name:'Tijuana',pct:8.5},{name:'Guadalajara',pct:7.2},{name:'Zapopan',pct:6.9},{name:'Puebla',pct:6.7}],
-    [{name:'CDMX',pct:8.6},{name:'Álvaro Obregón',pct:6.0},{name:'Piedras Negras',pct:5.8},{name:'Zapopan',pct:2.9},{name:'Guadalajara',pct:2.7},{name:'Tijuana',pct:2.7},{name:'Guadalupe',pct:2.6},{name:'Nogales',pct:2.4}],
-    [{name:'CDMX',pct:14.7},{name:'Piedras Negras',pct:13.0},{name:'Dolores Hidalgo',pct:13.0},{name:'Guadalajara',pct:6.4},{name:'San Luis Potosí',pct:5.8},{name:'Nogales',pct:5.3},{name:'Puebla',pct:5.3},{name:'Culiacán',pct:4.5}],
-    [{name:'Dolores Hidalgo',pct:9.5},{name:'Playa del Carmen',pct:5.4},{name:'Álvaro Obregón',pct:5.4},{name:'CDMX',pct:5.0},{name:'Piedras Negras',pct:5.0},{name:'Guatemala',pct:4.9},{name:'Puerto Vallarta',pct:4.7},{name:'Tijuana',pct:2.3}],
-    [{name:'Puerto Vallarta',pct:5.3},{name:'Guadalajara',pct:2.4},{name:'Dolores Hidalgo',pct:1.9},{name:'Chimalhuacán',pct:1.9},{name:'Guatemala',pct:1.8},{name:'Querétaro',pct:1.8},{name:'Lima',pct:1.7},{name:'CDMX',pct:1.5}],
-    [{name:'CDMX',pct:8.7},{name:'Jalisco',pct:4.3},{name:'Tijuana',pct:3.6},{name:'Toluca',pct:2.7},{name:'Culiacán',pct:2.5},{name:'Edo. Mex',pct:2.2},{name:'Morelia',pct:2.2},{name:'Querétaro',pct:2.0}],
-    [{name:'Lima',pct:11.3},{name:'CDMX',pct:6.3},{name:'Chimalhuacán',pct:6.1},{name:'Puerto Vallarta',pct:5.7},{name:'Tijuana',pct:3.7},{name:'Guadalajara',pct:2.8},{name:'Puebla',pct:2.4},{name:'Zapopan',pct:2.3}],
-    [{name:'Guatemala',pct:10.0},{name:'Lima',pct:9.7},{name:'CDMX',pct:6.1},{name:'Querétaro',pct:3.0},{name:'Toluca',pct:2.1},{name:'Guadalajara',pct:2.1},{name:'Mérida',pct:1.8},{name:'Oaxaca',pct:1.8}]
+    [{name:'Ciudad de México',pct:19.4},{name:'Playa del Carmen',pct:12.8},{name:'Piedras Negras',pct:8.8},{name:'Dolores Hidalgo',pct:8.6},{name:'Tijuana',pct:8.5},{name:'Guadalajara',pct:7.2},{name:'Zapopan',pct:6.9},{name:'Ciudad de Puebla',pct:6.7}],
+    [{name:'Ciudad de México',pct:8.6},{name:'Álvaro Obregón',pct:6.0},{name:'Piedras Negras',pct:5.8},{name:'Zapopan',pct:2.9},{name:'Guadalajara',pct:2.7},{name:'Tijuana',pct:2.7},{name:'Guadalupe',pct:2.6},{name:'Nogales',pct:2.4}],
+    [{name:'Ciudad de México',pct:14.7},{name:'Piedras Negras',pct:13.0},{name:'Dolores Hidalgo',pct:13.0},{name:'Guadalajara',pct:6.4},{name:'Ciudad de San Luis Potosí',pct:5.8},{name:'Nogales',pct:5.3},{name:'Ciudad de Puebla',pct:5.3},{name:'Culiacán',pct:4.5}],
+    [{name:'Dolores Hidalgo',pct:9.5},{name:'Playa del Carmen',pct:5.4},{name:'Álvaro Obregón',pct:5.4},{name:'Ciudad de México',pct:5.0},{name:'Piedras Negras',pct:5.0},{name:'Ciudad de Guatemala',pct:4.9},{name:'Puerto Vallarta',pct:4.7},{name:'Tijuana',pct:2.3}],
+    [{name:'Otro',pct:39.4},{name:'Puerto Vallarta',pct:5.3},{name:'Guadalajara',pct:2.4},{name:'Santa María Chimalhuacán',pct:1.9},{name:'Dolores Hidalgo',pct:1.9},{name:'Ciudad de Guatemala',pct:1.8},{name:'Ciudad de Querétaro',pct:1.8},{name:'Lima',pct:1.7}],
+    [{name:'Ciudad de México',pct:8.7},{name:'Jalisco',pct:4.3},{name:'Tijuana',pct:3.6},{name:'Toluca',pct:2.7},{name:'Culiacán',pct:2.5},{name:'Edo. Mex',pct:2.2},{name:'Morelia',pct:2.2},{name:'Queretaro',pct:2.0}],
+    [{name:'Lima',pct:11.3},{name:'Ciudad de México',pct:6.3},{name:'Santa María Chimalhuacán',pct:6.1},{name:'Puerto Vallarta',pct:5.7},{name:'Tijuana',pct:3.7},{name:'Guadalajara',pct:2.8},{name:'Ciudad de Puebla',pct:2.4},{name:'Zapopan',pct:2.3}],
+    [{name:'Ciudad de Guatemala',pct:10.0},{name:'Lima',pct:9.7},{name:'Ciudad de México',pct:6.1},{name:'Ciudad de Querétaro',pct:3.0},{name:'Toluca',pct:2.1},{name:'Guadalajara',pct:2.1},{name:'Mérida',pct:1.8},{name:'Ciudad de Oaxaca',pct:1.8}],
+    [{name:'Ciudad de México',pct:8.5},{name:'Navojoa',pct:8.0},{name:'Guadalajara',pct:5.4},{name:'Tepic',pct:3.3},{name:'Tijuana',pct:2.8},{name:'Ciudad de Puebla',pct:2.3},{name:'Monterrey',pct:2.3},{name:'Sydney',pct:2.1},{name:'Puebla',pct:2.1},{name:'Culiacán',pct:2.0},{name:'Otros',pct:61.2}],
+    [{name:'Ciudad de Guatemala',pct:12.9},{name:'Ciudad de México',pct:7.6},{name:'Álvaro Obregón',pct:6.5},{name:'Guaymas',pct:6.3},{name:'Tijuana',pct:2.7},{name:'Guadalajara',pct:2.5},{name:'Ciudad de Querétaro',pct:1.8},{name:'Puebla',pct:1.6},{name:'Tepic',pct:1.6},{name:'Ciudad de Zacatecas',pct:1.4},{name:'Otros',pct:55.1}],
+    [{name:'Minatitlán',pct:16.6},{name:'Zumpango',pct:6.4},{name:'Guaymas',pct:6.4},{name:'Tultitlán de Mariano Escobedo',pct:6.4},{name:'Ciudad de México',pct:5.9},{name:'Tijuana',pct:3.8},{name:'Guadalajara',pct:2.4},{name:'Tepic',pct:2.4},{name:'Zapopan',pct:2.1},{name:'Otros',pct:47.6}]
   ]
 };
 
 const videoRetention = {
-  v25: [92887, 73912, 75972, 48942, 36243, 34223, 56803, 30657],
-  v50: [54240, 42834, 38599, 28579, 19687, 17964, 24192, 17064],
-  v75: [38123, 30151, 26560, 20112, 13511, 12205, 14848, 12771],
-  v100:[27465, 20413, 15927, 14249,  8816,  8164,  9156,  8868]
+  v25: [92887,73912,75972,48942,36243,34223,56803,30657,20526,23816,36200],
+  v50: [54240,42834,38599,28579,19687,17964,24192,17064,12436,14010,21009],
+  v75: [38123,30151,26560,20112,13511,12205,14848,12771,9750,10511,16271],
+  v100: [27465,20413,15927,14249,8816,8164,9156,8868,7521,7475,12593]
 };
 
-const postingDays = [31, 28, 31, 30, 31, 30, 31, 31];
-const daysInMonth = [31, 29, 31, 30, 31, 30, 31, 31];
+const postingDays = [31,28,31,30,31,30,31,21,30,31,30];
+const daysInMonth = [31,28,31,30,31,30,31,31,30,31,30];
 // ── DATA_END ──
 
 // ── FILTER STATE ──
-let activeMonths = new Set([0,1,2,3,4,5,6,7]);
+let activeMonths = new Set([0,1,2,3,4,5,6,7,8,9,10]);
 
 function getFilteredIndices() { return [...activeMonths].sort((a,b)=>a-b); }
 function filterArr(arr) { return getFilteredIndices().map(i => arr[i]); }
@@ -2500,7 +2166,7 @@ document.getElementById('nav').addEventListener('click', e => {
 // ── MONTH FILTER ──
 function syncAllBtn() {
   const allBtn = document.querySelector('.filter-pill.all-btn');
-  if (activeMonths.size === 8) allBtn.classList.add('active');
+  if (activeMonths.size === MONTHS.length) allBtn.classList.add('active');
   else allBtn.classList.remove('active');
 }
 
@@ -2511,13 +2177,13 @@ document.getElementById('filter-bar').addEventListener('click', e => {
 
   if (m === 'all') {
     // Toggle all
-    if (activeMonths.size === 8) {
+    if (activeMonths.size === MONTHS.length) {
       // Deselect all — keep none (show empty state)
       activeMonths.clear();
       document.querySelectorAll('.filter-pill:not(.all-btn)').forEach(p => p.classList.remove('active'));
     } else {
       // Select all
-      for (let i = 0; i < 8; i++) activeMonths.add(i);
+      for (let i = 0; i < MONTHS.length; i++) activeMonths.add(i);
       document.querySelectorAll('.filter-pill:not(.all-btn)').forEach(p => p.classList.add('active'));
     }
   } else {
@@ -2545,6 +2211,4 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ren
 
 
 
-
-</body>
-</html>
+</body></html>
